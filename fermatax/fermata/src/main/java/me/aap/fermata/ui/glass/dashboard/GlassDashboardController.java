@@ -42,6 +42,7 @@ import me.aap.fermata.ui.glass.speedo.TripTrackingService;
 import me.aap.fermata.ui.glass.theme.GlassThemeColors;
 import me.aap.fermata.ui.glass.weather.GlassOpenMeteoClient;
 import me.aap.fermata.ui.glass.weather.WeatherLocationPolicy;
+import me.aap.fermata.ui.voice.VoiceUiPolicy;
 
 /**
  * Orchestrator connecting the Glass Dashboard components with Android Auto and Fermata services.
@@ -91,6 +92,13 @@ public class GlassDashboardController implements AutomotiveNavNotificationServic
         initQuickBar(ctx);
 
         layout.setViews(null, speedCardSwitcher, navWeatherView, mediaView, quickBarView);
+        updateActions();
+    }
+
+    public void updateActions() {
+        layout.setActions(() -> activity.showFragmentWhenReady(R.id.tv_fragment),
+                VoiceUiPolicy.showNavBarButton(activity) ? activity::startGlobalVoiceControl : null,
+                () -> activity.showFragment(R.id.settings_fragment));
     }
 
     private void initCards(Context ctx) {

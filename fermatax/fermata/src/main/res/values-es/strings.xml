@@ -572,4 +572,11 @@
     <string name="glass_signal_desc">Semáforo a %1$d metros</string>
     <string name="glass_road_data">Datos de límites de velocidad y señales</string>
     <string name="glass_road_data_sub">Descarga datos del mapa cerca de tus lugares habituales mediante Wi‑Fi. © Colaboradores de OpenStreetMap</string>
+    <string name="bento_status">Hora</string>
+    <string name="bento_tv_title">TV y canales</string>
+    <string name="bento_tv_subtitle">Abrir emisiones en directo y canales</string>
+    <string name="bento_channels">Canales</string>
+    <string name="bento_voice">Asistente de voz</string>
+    <string name="bento_settings">Ajustes</string>
+    <string name="bento_audio_settings">Ajustes de sonido y ecualizador</string>
 </resources>

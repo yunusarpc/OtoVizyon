@@ -567,4 +567,11 @@
     <string name="glass_signal_desc">Светофор через %1$d метров</string>
     <string name="glass_road_data">Данные об ограничениях скорости и светофорах</string>
     <string name="glass_road_data_sub">Загрузка данных карты для часто посещаемых мест по Wi‑Fi. © Участники OpenStreetMap</string>
+    <string name="bento_status">Время</string>
+    <string name="bento_tv_title">ТВ и каналы</string>
+    <string name="bento_tv_subtitle">Открыть прямые эфиры и каналы</string>
+    <string name="bento_channels">Каналы</string>
+    <string name="bento_voice">Голосовой помощник</string>
+    <string name="bento_settings">Настройки</string>
+    <string name="bento_audio_settings">Настройки звука и эквалайзера</string>
 </resources>

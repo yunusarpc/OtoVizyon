@@ -240,7 +240,7 @@
     <string name="theme_purple">Purple</string>
     <string name="theme_classic">Classic</string>
     <string name="theme_material_you">Material You / Bento</string>
-    <string name="theme_glass">Glassmorphism</string>
+    <string name="theme_glass">Buzlu Cam (Glassmorphism)</string>
     <string name="glass_appearance">Glass theme mode</string>
     <string name="glass_appearance_sub">Applies to glass theme on phone and Android Auto: %1$s</string>
     <string name="glass_appearance_day">Day</string>
@@ -249,7 +249,7 @@
     <string name="glass_units_sub">Speed, distance and temperature: %1$s</string>
     <string name="glass_units_metric">km/h, km, °C</string>
     <string name="glass_units_imperial">mph, mi, °F</string>
-    <string name="glass_quick_add">Add</string>
+    <string name="glass_quick_add">Ekle</string>
     <string name="glass_quick_manage_title">Manage Quick Dock shortcuts</string>
     <string name="glass_quick_manage_sub">Configure 6 dashboard shortcuts</string>
 
@@ -377,15 +377,15 @@
     <string name="speed_reset">Reset speed</string>
     <string name="speed_reset_hint">Normal speed (1x) for all videos</string>
 
-    <string name="folders">Folders</string>
-    <string name="favorites">Favorites</string>
-    <string name="recent">Recent</string>
-    <string name="playlists">Playlists</string>
+    <string name="folders">Klasörler</string>
+    <string name="favorites">Favoriler</string>
+    <string name="recent">Son</string>
+    <string name="playlists">Listeler</string>
     <string name="search">Search</string>
-    <string name="settings">Settings</string>
+    <string name="settings">Ayarlar</string>
     <string name="menu">Menu</string>
     <string name="exit">Exit</string>
-    <string name="cancel">Cancel</string>
+    <string name="cancel">İptal</string>
 
     <string name="title">Title</string>
     <string name="subtitle">Subtitle</string>
@@ -401,11 +401,11 @@
 
     <string name="do_not_sort">Do not sort</string>
 
-    <string name="play">Play</string>
-    <string name="pause">Pause</string>
+    <string name="play">Oynat</string>
+    <string name="pause">Duraklat</string>
     <string name="stop">Stop</string>
-    <string name="prev">Previous</string>
-    <string name="next">Next</string>
+    <string name="prev">Önceki</string>
+    <string name="next">İleri</string>
     <string name="rewind">Rewind</string>
     <string name="fast_forward">Fast forward</string>
     <string name="repeat">Repeat</string>
@@ -413,8 +413,8 @@
     <string name="shuffle">Shuffle</string>
     <string name="shuffle_disable">Do not shuffle</string>
     <string name="programme_guide">Programme guide</string>
-    <string name="favorites_add">Add to favorites</string>
-    <string name="favorites_remove">Remove from favorites</string>
+    <string name="favorites_add">Favorilere ekle</string>
+    <string name="favorites_remove">Favorilerden kaldır</string>
     <string name="mark_watched">Mark as watched</string>
     <string name="mark_unwatched">Mark as unwatched</string>
     <string name="preferred_media_engine">Preferred media engine</string>
@@ -497,7 +497,7 @@
     <string name="hours">Hours</string>
     <string name="minutes">Minutes</string>
 
-    <string name="enable">Enable</string>
+    <string name="enable">Etkinleştir</string>
     <string name="edit_dashboard">Edit dashboard</string>
     <string name="done">Done</string>
     <string name="move_left">Move left</string>
@@ -581,7 +581,7 @@
     <string name="initial_setup_continue">Continue to dashboard</string>
     <string name="initial_setup_reopen">Open initial setup</string>
     <string name="initial_setup_reopen_sub">Change device, app language, or voice preferences.</string>
-	<string name="retry">Retry</string>
+	<string name="retry">Tekrar dene</string>
 	<string name="media_list_empty">No items yet</string>
 	<string name="media_list_load_failed">Unable to load items.</string>
 
@@ -613,91 +613,91 @@
     <string name="initial_setup_advanced_note">Advanced permissions (mirroring, display over other apps, battery) are in Settings → Connection and permissions check.</string>
 
     <!-- Glass Weather Conditions -->
-    <string name="weather_clear">Clear</string>
-    <string name="weather_mainly_clear">Mainly Clear</string>
-    <string name="weather_partly_cloudy">Partly Cloudy</string>
-    <string name="weather_overcast">Overcast</string>
-    <string name="weather_fog">Fog</string>
-    <string name="weather_drizzle">Drizzle</string>
-    <string name="weather_rain">Rain</string>
-    <string name="weather_snow">Snow</string>
-    <string name="weather_rain_showers">Rain Showers</string>
-    <string name="weather_thunderstorm">Thunderstorm</string>
-    <string name="weather_fair">Fair</string>
-    <string name="weather_cached_suffix"> (Cached)</string>
-    <string name="weather_cached_prefix">Cached </string>
-    <string name="weather_updated_prefix">Updated </string>
+    <string name="weather_clear">Açık</string>
+    <string name="weather_mainly_clear">Çoğunlukla açık</string>
+    <string name="weather_partly_cloudy">Parçalı bulutlu</string>
+    <string name="weather_overcast">Kapalı</string>
+    <string name="weather_fog">Sisli</string>
+    <string name="weather_drizzle">Çiseleme</string>
+    <string name="weather_rain">Yağmurlu</string>
+    <string name="weather_snow">Karlı</string>
+    <string name="weather_rain_showers">Sağanak yağış</string>
+    <string name="weather_thunderstorm">Gök gürültülü fırtına</string>
+    <string name="weather_fair">Güzel</string>
+    <string name="weather_cached_suffix"> (Önbelleğe alındı)</string>
+    <string name="weather_cached_prefix">Önbelleğe alındı </string>
+    <string name="weather_updated_prefix">Güncellendi </string>
     <!-- Glass Addon Action Hints -->
     <string name="glass_addon_enabled_hint">Enabled · Tap to disable</string>
     <string name="glass_addon_drag_hint">Drag to reorder</string>
-    <string name="glass_addon_disabled_hint">Disabled · Tap to enable</string>
-    <string name="glass_shortcut_unavailable">Shortcut target unavailable: %s</string>
+    <string name="glass_addon_disabled_hint">Devre dışı · Etkinleştirmek için dokunun</string>
+    <string name="glass_shortcut_unavailable">Kısayol hedefi kullanılamıyor: %s</string>
     <string name="glass_rail_desc_expanded">Navigation rail, expanded</string>
     <string name="glass_rail_desc_collapsed">Navigation rail, collapsed</string>
 
     <!-- Glass Speedo Trip -->
-    <string name="speedo_reset_trip">Reset Trip</string>
-    <string name="speedo_reset_trip_confirm">Reset trip distance, average speed, and driving time?</string>
+    <string name="speedo_reset_trip">Seyahati Sıfırla</string>
+    <string name="speedo_reset_trip_confirm">Seyahat mesafesi, ortalama hız ve sürüş süresi sıfırlansın mı?</string>
 
     <!-- Glass Weather & Speedo UI -->
-    <string name="glass_weather_waiting_gps">Waiting for GPS satellite fix…</string>
-    <string name="glass_weather_perm_phone_hint">Please grant location permission on phone.</string>
-    <string name="glass_weather_perm_car_hint">Grant location permission on phone to view weather.</string>
-    <string name="glass_weather_perm_needed">Permission Needed</string>
-    <string name="glass_weather_grant_btn">Grant Permission</string>
-    <string name="glass_weather_locating">Locating GPS…</string>
-    <string name="glass_speedo_trip_dist">DISTANCE</string>
-    <string name="glass_speedo_trip_avg">TRIP AVG</string>
-    <string name="speedo_total_average">Average including stops</string>
-    <string name="speedo_recording_title">Recording trip</string>
-    <string name="speedo_recording_text">GPS recording continues with the screen off. Pause when your trip ends.</string>
-    <string name="speedo_pause_trip">Pause trip</string>
-    <string name="speedo_resume_trip">Resume trip</string>
-    <string name="speedo_waiting">Waiting for GPS</string>
-    <string name="speedo_gps_ready">GPS connected</string>
-    <string name="speedo_speed_unknown">Speed unavailable</string>
-    <string name="speedo_signal_lost">GPS signal lost</string>
-    <string name="speedo_gps_off">Turn on GPS</string>
-    <string name="speedo_permission">Allow precise location on your phone</string>
-    <string name="speedo_paused">Trip paused</string>
-    <string name="speedo_start_error">Unable to record. Tap resume to retry.</string>
-    <string name="speedo_estimated">%1$s estimated</string>
-    <string name="speedo_incomplete">Missing data</string>
-    <string name="glass_speedo_trip_time">TIME</string>
+    <string name="glass_weather_waiting_gps">GPS uydu bağlantısı bekleniyor…</string>
+    <string name="glass_weather_perm_phone_hint">Lütfen telefonda konum izni verin.</string>
+    <string name="glass_weather_perm_car_hint">Hava durumunu görüntülemek için telefonda konum izni verin.</string>
+    <string name="glass_weather_perm_needed">İzin Gerekli</string>
+    <string name="glass_weather_grant_btn">İzin Ver</string>
+    <string name="glass_weather_locating">GPS konumu belirleniyor…</string>
+    <string name="glass_speedo_trip_dist">MESAFE</string>
+    <string name="glass_speedo_trip_avg">ORTALAMA</string>
+    <string name="speedo_total_average">Duraklamalar dahil ortalama</string>
+    <string name="speedo_recording_title">Seyahat kaydediliyor</string>
+    <string name="speedo_recording_text">Ekran kapalıyken GPS kaydı devam eder. Seyahatiniz bittiğinde duraklatın.</string>
+    <string name="speedo_pause_trip">Seyahati duraklat</string>
+    <string name="speedo_resume_trip">Seyahati sürdür</string>
+    <string name="speedo_waiting">GPS bekleniyor</string>
+    <string name="speedo_gps_ready">GPS bağlandı</string>
+    <string name="speedo_speed_unknown">Hız kullanılamıyor</string>
+    <string name="speedo_signal_lost">GPS sinyali kayboldu</string>
+    <string name="speedo_gps_off">GPS\'i açın</string>
+    <string name="speedo_permission">Telefonda hassas konuma izin verin</string>
+    <string name="speedo_paused">Seyahat duraklatıldı</string>
+    <string name="speedo_start_error">Kayıt yapılamıyor. Tekrar denemek için sürdüre dokunun.</string>
+    <string name="speedo_estimated">%1$s tahmini</string>
+    <string name="speedo_incomplete">Eksik veri</string>
+    <string name="glass_speedo_trip_time">SÜRE</string>
     <!-- Glass Media Player UI -->
-    <string name="glass_media_now_playing">NOW PLAYING</string>
-    <string name="glass_media_library">MEDIA LIBRARY</string>
-    <string name="glass_media_browse_library">Browse Media Library</string>
-    <string name="glass_media_choose_hint">Tap to choose music or video</string>
-    <string name="glass_media_resume_recent">RESUME RECENT</string>
-    <string name="glass_media_live_stream">LIVE STREAM</string>
-    <string name="glass_media_live_badge">LIVE</string>
-    <string name="glass_media_error">PLAYBACK ERROR</string>
-    <string name="glass_media_retry_hint">Playback failed. Tap to retry.</string>
-    <string name="glass_media_no_playing">No Media Playing</string>
-    <string name="glass_media_recent_media">Recent Media</string>
+    <string name="glass_media_now_playing">ŞU AN ÇALINIYOR</string>
+    <string name="glass_media_library">MEDYA KÜTÜPHANESİ</string>
+    <string name="glass_media_browse_library">Medya Kütüphanesine Göz At</string>
+    <string name="glass_media_choose_hint">Müzik veya video seçmek için dokunun</string>
+    <string name="glass_media_resume_recent">SON ÇALINANI SÜRDÜR</string>
+    <string name="glass_media_live_stream">CANLI YAYIN</string>
+    <string name="glass_media_live_badge">CANLI</string>
+    <string name="glass_media_error">OYNATMA HATASI</string>
+    <string name="glass_media_retry_hint">Oynatma başarısız oldu. Tekrar denemek için dokunun.</string>
+    <string name="glass_media_no_playing">Oynatılan Medya Yok</string>
+    <string name="glass_media_recent_media">Son Kullanılan Medya</string>
 
     <!-- Glass Nav & Weather UI -->
-    <string name="glass_nav_header">NAVIGATION</string>
-    <string name="glass_nav_exit">EXIT</string>
-    <string name="glass_card_show_weather_desc">Show weather</string>
-    <string name="glass_card_show_nav_desc">Show navigation</string>
-    <string name="glass_nav_gps_timeout">GPS timeout. Tap to retry.</string>
-    <string name="glass_nav_network_error">Network error. Tap to retry.</string>
-    <string name="glass_nav_weather_unavailable">Weather Unavailable</string>
+    <string name="glass_nav_header">NAVİGASYON</string>
+    <string name="glass_nav_exit">ÇIKIŞ</string>
+    <string name="glass_card_show_weather_desc">Havayı göster</string>
+    <string name="glass_card_show_nav_desc">Navigasyonu göster</string>
+    <string name="glass_nav_gps_timeout">GPS zaman aşımı. Tekrar denemek için dokunun.</string>
+    <string name="glass_nav_network_error">Ağ hatası. Tekrar denemek için dokunun.</string>
+    <string name="glass_nav_weather_unavailable">Hava Durumu Kullanılamıyor</string>
 
     <!-- Glass QuickBar & Shortcuts -->
-    <string name="glass_quickbar_title">Quick Dock Shortcuts (6 Slots)</string>
-    <string name="glass_quickbar_slot_format">Slot %1$d: %2$s</string>
-    <string name="glass_quickbar_empty">[Empty]</string>
-    <string name="glass_shortcuts_dialog_title">%1$s Shortcuts</string>
+    <string name="glass_quickbar_title">Quick Dock Kısayolları (6 Yuva)</string>
+    <string name="glass_quickbar_slot_format">Yuva %1$d: %2$s</string>
+    <string name="glass_quickbar_empty">[Boş]</string>
+    <string name="glass_shortcuts_dialog_title">%1$s Kısayolları</string>
 
     <!-- Glass Addon Descriptions -->
     <string name="glass_addon_desc_playlists">Saved media collections</string>
     <string name="glass_addon_desc_folders">Local &amp; external storage</string>
     <string name="glass_addon_desc_favorites">Quick access starred tracks</string>
     <string name="glass_addon_desc_recent">Recently played history</string>
-    <string name="glass_media_buffering">BUFFERING…</string>
+    <string name="glass_media_buffering">ARABELLEĞE ALINIYOR…</string>
 
     <!-- Units -->
     <string name="unit_m">m</string>
@@ -707,32 +707,39 @@
 
     <!-- Glass Addons & Headers -->
     <string name="glass_addon_module_desc">Addon Module</string>
-    <string name="glass_weather_header">WEATHER &amp; FORECAST</string>
-    <string name="glass_weather_hazard_ice">Ice risk · slow down</string>
-    <string name="glass_weather_hazard_fog">Fog · low visibility</string>
-    <string name="glass_weather_hazard_heavy">Heavy rain or snow</string>
-    <string name="glass_weather_hazard_wind">Strong gusts · %1$s</string>
-    <string name="glass_weather_updating">Updating…</string>
-    <string name="glass_speedo_card_title">SPEED &amp; TRIP</string>
+    <string name="glass_weather_header">HAVA DURUMU VE TAHMİN</string>
+    <string name="glass_weather_hazard_ice">Buzlanma riski · yavaşlayın</string>
+    <string name="glass_weather_hazard_fog">Sis · düşük görüş</string>
+    <string name="glass_weather_hazard_heavy">Şiddetli yağmur veya kar</string>
+    <string name="glass_weather_hazard_wind">Kuvvetli rüzgâr · %1$s</string>
+    <string name="glass_weather_updating">Güncelleniyor…</string>
+    <string name="glass_speedo_card_title">HIZ VE SEYAHAT</string>
 
     <!-- Glass Quick Dock Actions -->
-    <string name="glass_shortcut_open">Open</string>
-    <string name="glass_shortcut_replace">Replace</string>
-    <string name="glass_shortcut_remove">Remove</string>
-    <string name="speedo_location_lost_background">Location lost while FermataX runs in the background. Open FermataX on your phone to allow “Allow all the time”.</string>
-    <string name="speedo_background_restricted">System stopped FermataX in the background. Open FermataX on your phone to remove battery restrictions.</string>
+    <string name="glass_shortcut_open">Aç</string>
+    <string name="glass_shortcut_replace">Değiştir</string>
+    <string name="glass_shortcut_remove">Kaldır</string>
+    <string name="speedo_location_lost_background">FermataX arka planda çalışırken konum kayboldu. Telefonunuzda FermataX\'i açıp konuma “Her zaman izin ver” iznini verin.</string>
+    <string name="speedo_background_restricted">Sistem FermataX\'i arka planda durdurdu. Pil kısıtlamalarını kaldırmak için FermataX\'i telefonunuzda açın.</string>
 
     <!-- Glass Road Limits & Signals -->
-    <string name="glass_limits_title">LIMITS &amp; SIGNALS</string>
-    <string name="glass_show_limits">Show speed limit and signals</string>
-    <string name="glass_show_speed">Show speed and trip</string>
-    <string name="glass_signal_label">Traffic light</string>
-    <string name="glass_road_unnamed">Unnamed road</string>
-    <string name="glass_road_searching">Finding road…</string>
-    <string name="glass_limits_no_data">No speed limit data</string>
-    <string name="glass_speed_limit_desc">Speed limit %1$d</string>
-    <string name="glass_signal_desc">Traffic light in %1$d metres</string>
+    <string name="glass_limits_title">HIZ SINIRLARI VE TRAFİK IŞIKLARI</string>
+    <string name="glass_show_limits">Hız sınırını ve ışıkları göster</string>
+    <string name="glass_show_speed">Hızı ve geziyi göster</string>
+    <string name="glass_signal_label">Trafik ışığı</string>
+    <string name="glass_road_unnamed">İsimsiz yol</string>
+    <string name="glass_road_searching">Yol aranıyor…</string>
+    <string name="glass_limits_no_data">Hız sınırı verisi yok</string>
+    <string name="glass_speed_limit_desc">Hız sınırı %1$d</string>
+    <string name="glass_signal_desc">%1$d metre ileride trafik ışığı</string>
     <string name="glass_road_data">Speed limits &amp; signals data</string>
     <string name="glass_road_data_sub">Downloads map data around your usual places over Wi‑Fi. © OpenStreetMap contributors</string>
+    <string name="bento_status">Saat</string>
+    <string name="bento_tv_title">TV ve kanallar</string>
+    <string name="bento_tv_subtitle">Canlı yayınları ve kanalları aç</string>
+    <string name="bento_channels">Kanallar</string>
+    <string name="bento_voice">Sesli asistan</string>
+    <string name="bento_settings">Ayarlar</string>
+    <string name="bento_audio_settings">Ses ve ekolayzır ayarları</string>
 </resources>
 

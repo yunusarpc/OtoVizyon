@@ -585,4 +585,11 @@
     <string name="glass_signal_desc">Đèn giao thông cách %1$d mét</string>
     <string name="glass_road_data">Dữ liệu giới hạn tốc độ &amp; đèn</string>
     <string name="glass_road_data_sub">Tải dữ liệu bản đồ quanh nơi bạn hay đến khi có Wi‑Fi. © OpenStreetMap contributors</string>
+    <string name="bento_status">Giờ</string>
+    <string name="bento_tv_title">TV và kênh</string>
+    <string name="bento_tv_subtitle">Mở truyền hình trực tiếp và các kênh</string>
+    <string name="bento_channels">Kênh</string>
+    <string name="bento_voice">Trợ lý giọng nói</string>
+    <string name="bento_settings">Cài đặt</string>
+    <string name="bento_audio_settings">Cài đặt âm thanh và bộ chỉnh âm</string>
 </resources>

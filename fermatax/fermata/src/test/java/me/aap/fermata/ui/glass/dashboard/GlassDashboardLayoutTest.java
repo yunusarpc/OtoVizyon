@@ -4,6 +4,8 @@ import static org.junit.Assert.*;
 
 import android.content.Context;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ScrollView;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -15,6 +17,74 @@ import me.aap.fermata.ui.glass.quickbar.GlassQuickBarView;
 
 @RunWith(RobolectricTestRunner.class)
 public class GlassDashboardLayoutTest {
+
+    @Test
+    public void phoneStackScrollsAndReflowsAtWidthBreakpoint() {
+        Context ctx = RuntimeEnvironment.getApplication();
+        GlassDashboardLayout layout = new GlassDashboardLayout(ctx);
+        float density = ctx.getResources().getDisplayMetrics().density;
+        int phoneWidth = (int) (600 * density);
+        int wideWidth = (int) (620 * density);
+        int height = (int) (400 * density);
+        View speedo = new View(ctx);
+        View nav = new View(ctx);
+        View media = new View(ctx);
+        View dock = new View(ctx);
+        layout.setViews(null, speedo, nav, media, dock);
+
+        measureAndLayout(layout, phoneWidth, height);
+        assertEquals(GlassDashboardLayout.Mode.PORTRAIT, layout.getMode());
+        assertTrue(hasScrollView(layout));
+        assertEquals(View.VISIBLE, speedo.getVisibility());
+        assertTrue(dock.getBottom() > dock.getTop());
+
+        measureAndLayout(layout, wideWidth, height);
+        assertEquals(GlassDashboardLayout.Mode.WIDE, layout.getMode());
+        assertEquals(View.VISIBLE, speedo.getVisibility());
+        assertTrue(media.getWidth() > 0);
+    }
+
+    @Test
+    public void cockpitActionsRemainWiredAfterReflow() {
+        Context ctx = RuntimeEnvironment.getApplication();
+        GlassDashboardLayout layout = new GlassDashboardLayout(ctx);
+        int[] calls = new int[3];
+        layout.setViews(null, new View(ctx), new View(ctx), new View(ctx), new View(ctx));
+        layout.setActions(() -> calls[0]++, () -> calls[1]++, () -> calls[2]++);
+        float density = ctx.getResources().getDisplayMetrics().density;
+        measureAndLayout(layout, (int) (400 * density), (int) (800 * density));
+        assertTrue(clickByDescription(layout, ctx.getString(me.aap.fermata.R.string.bento_tv_title)));
+        assertTrue(clickByDescription(layout, ctx.getString(me.aap.fermata.R.string.bento_voice)));
+        measureAndLayout(layout, (int) (800 * density), (int) (400 * density));
+        assertTrue(clickByDescription(layout, ctx.getString(me.aap.fermata.R.string.bento_settings)));
+        assertArrayEquals(new int[]{1, 1, 1}, calls);
+    }
+
+    private static void measureAndLayout(View view, int width, int height) {
+        view.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
+        view.layout(0, 0, width, height);
+    }
+
+    private static boolean hasScrollView(View view) {
+        if (view instanceof ScrollView) return true;
+        if (view instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++)
+                if (hasScrollView(group.getChildAt(i))) return true;
+        }
+        return false;
+    }
+
+    private static boolean clickByDescription(View view, String description) {
+        if (description.contentEquals(view.getContentDescription() == null ? "" : view.getContentDescription())) {
+            return view.performClick();
+        }
+        if (view instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++)
+                if (clickByDescription(group.getChildAt(i), description)) return true;
+        }
+        return false;
+    }
 
     @Test
     public void testSplitModeRestoreSpeedoVisibility() {

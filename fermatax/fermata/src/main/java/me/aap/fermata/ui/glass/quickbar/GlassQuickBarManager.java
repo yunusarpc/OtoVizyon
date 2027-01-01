@@ -91,7 +91,9 @@ public class GlassQuickBarManager {
             } else {
                 DialogBuilder subBuilder = (a != null) ? a.createDialogBuilder(ctx) : me.aap.utils.ui.activity.ActivityDelegate.get(ctx).createDialogBuilder(ctx);
                 subBuilder.setTitle(null, String.format(Locale.getDefault(), slotFmt, (slotIdx + 1), cur.getTitle()));
-                subBuilder.setSingleChoiceItems(new CharSequence[]{"Change", "Clear"}, -1, (subD, choice) -> {
+                subBuilder.setSingleChoiceItems(new CharSequence[]{
+                        safeGetString(ctx, R.string.glass_shortcut_replace, "Değiştir"),
+                        safeGetString(ctx, R.string.glass_shortcut_remove, "Kaldır")}, -1, (subD, choice) -> {
                     if (choice == 0) {
                         GlassShortcutPickerDialog.show(ctx, a, selected -> {
                             mgr.setCustomShortcut(slotIdx, selected);

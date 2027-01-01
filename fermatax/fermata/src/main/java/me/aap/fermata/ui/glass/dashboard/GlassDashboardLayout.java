@@ -1,298 +1,259 @@
 package me.aap.fermata.ui.glass.dashboard;
 
 import android.content.Context;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.util.AttributeSet;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextClock;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import me.aap.fermata.R;
 import me.aap.fermata.ui.glass.media.GlassMediaPlayerView;
 import me.aap.fermata.ui.glass.quickbar.GlassQuickBarView;
 import me.aap.fermata.ui.glass.road.GlassSpeedCardSwitcher;
 import me.aap.fermata.ui.glass.speedo.GlassSpeedoTripView;
-import me.aap.fermata.ui.glass.theme.GlassDimensions;
-import me.aap.fermata.ui.glass.theme.GlassDrawables;
-import me.aap.fermata.ui.glass.theme.GlassThemeColors;
 
-/**
- * Adaptive container that reflows the 3 Glass cards (Speedo, Nav/Weather, Media)
- * between WIDE (3-col), SQUARE (2-row), PORTRAIT (vertical stack), and SPLIT (2-col prioritized)
- * based on available content bounds and minimum content budgets.
- */
-public class GlassDashboardLayout extends ViewGroup {
+/** Responsive cockpit: a scrollable phone stack or a three-column wide layout. */
+public class GlassDashboardLayout extends FrameLayout {
+    public enum Mode { WIDE, SQUARE, PORTRAIT, SPLIT }
 
-    public enum Mode {
-        WIDE,      // Ultrawide/wide displays (>= 1.25 ratio) -> 3 columns
-        SQUARE,    // Square or 4:3 displays (0.85 - 1.25 ratio) -> 2 rows
-        PORTRAIT,  // Tall / Portrait displays (< 0.85 ratio) -> 3 stacked rows
-        SPLIT      // AA Split screen active -> 2 columns prioritizing Nav & Media
-    }
+    private View headerView, speedoCard, navWeatherCard, mediaCard, quickBarView;
+    private Runnable tvAction, voiceAction, settingsAction;
+    private boolean split;
+    private Mode lastMode;
 
-    private View headerView;
-    private View speedoCard;
-    private View navWeatherCard;
-    private View mediaCard;
-    private View quickBarView;
-
-    private boolean split = false;
-    private boolean isNight;
-
-    public GlassDashboardLayout(@NonNull Context context) {
-        this(context, null);
-    }
-
-    public GlassDashboardLayout(@NonNull Context context, @Nullable AttributeSet attrs) {
-        this(context, attrs, 0);
-    }
-
+    public GlassDashboardLayout(@NonNull Context context) { this(context, null); }
+    public GlassDashboardLayout(@NonNull Context context, @Nullable AttributeSet attrs) { this(context, attrs, 0); }
     public GlassDashboardLayout(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        this.isNight = GlassThemeColors.isNight(context);
     }
 
-    public void setViews(View headerView, View speedoCard, View navWeatherCard, View mediaCard, View quickBarView) {
-        this.headerView = headerView;
-        this.speedoCard = speedoCard;
-        this.navWeatherCard = navWeatherCard;
-        this.mediaCard = mediaCard;
-        this.quickBarView = quickBarView;
-
-        removeAllViews();
-        if (headerView != null) addView(headerView);
-        if (speedoCard != null) addView(speedoCard);
-        if (navWeatherCard != null) addView(navWeatherCard);
-        if (mediaCard != null) addView(mediaCard);
-        if (quickBarView != null) addView(quickBarView);
-
-        refreshAppearance();
+    public void setViews(View header, View speedo, View nav, View media, View quickBar) {
+        headerView = header;
+        speedoCard = speedo;
+        navWeatherCard = nav;
+        mediaCard = media;
+        quickBarView = quickBar;
+        lastMode = null;
+        requestLayout();
     }
 
-    public void refreshAppearance() {
-        refreshAppearance(true);
+    public void setActions(Runnable tv, Runnable voice, Runnable settings) {
+        tvAction = tv;
+        voiceAction = voice;
+        settingsAction = settings;
+        lastMode = null;
+        requestLayout();
     }
 
-    public void refreshAppearance(boolean requestLayout) {
-        Context ctx = getContext();
-        isNight = GlassThemeColors.isNight(ctx);
-        int w = getWidth();
-        int h = getHeight();
-        if (w > 0 && h > 0) {
-            setBackground(GlassDrawables.createBackgroundGradient(w, h, isNight));
-        }
-        if (speedoCard instanceof GlassSpeedoTripView s) {
-            s.refreshAppearance();
-        } else if (speedoCard instanceof GlassSpeedCardSwitcher switcher) {
-            switcher.refreshAppearance();
-        }
-        if (navWeatherCard instanceof GlassNavWeatherView nw) {
-            nw.refreshAppearance();
-        }
-        if (mediaCard instanceof GlassMediaPlayerView m) {
-            m.refreshAppearance();
-        }
-        if (quickBarView instanceof GlassQuickBarView qb) {
-            qb.refreshAppearance();
-        }
-        if (requestLayout) {
-            requestLayout();
-        }
-    }
-
-    public View getQuickBarView() {
-        return quickBarView;
-    }
-
+    public View getQuickBarView() { return quickBarView; }
     public void setSplit(boolean split) {
-        if (this.split != split) {
-            this.split = split;
-            requestLayout();
-        }
+        if (this.split != split) { this.split = split; requestLayout(); }
     }
-
-    private Mode lastMode = Mode.WIDE;
-
-    public Mode getMode() {
-        return lastMode;
-    }
-
+    public Mode getMode() { return lastMode == null ? Mode.WIDE : lastMode; }
     public Mode computeMode(int width, int height) {
         if (split) return Mode.SPLIT;
-        if (height <= 0) return Mode.WIDE;
-        float ratio = (float) width / (float) height;
-        if (ratio >= 1.25f) return Mode.WIDE;
-        if (ratio >= 0.85f) return Mode.SQUARE;
-        return Mode.PORTRAIT;
+        return width / getResources().getDisplayMetrics().density > 600f ? Mode.WIDE : Mode.PORTRAIT;
     }
 
-    @Override
-    protected void onSizeChanged(int w, int h, int oldw, int oldh) {
-        super.onSizeChanged(w, h, oldw, oldh);
-        if (w > 0 && h > 0) {
-            isNight = GlassThemeColors.isNight(getContext());
-            setBackground(GlassDrawables.createBackgroundGradient(w, h, isNight));
-        }
+    public void refreshAppearance() { refreshAppearance(true); }
+    public void refreshAppearance(boolean requestLayout) {
+        if (speedoCard instanceof GlassSpeedoTripView s) s.refreshAppearance();
+        else if (speedoCard instanceof GlassSpeedCardSwitcher s) s.refreshAppearance();
+        if (navWeatherCard instanceof GlassNavWeatherView n) n.refreshAppearance();
+        if (mediaCard instanceof GlassMediaPlayerView m) m.refreshAppearance();
+        if (quickBarView instanceof GlassQuickBarView q) q.refreshAppearance();
+        lastMode = null;
+        if (requestLayout) requestLayout();
     }
 
-    @Override
-    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-        int width = MeasureSpec.getSize(widthMeasureSpec);
-        int height = MeasureSpec.getSize(heightMeasureSpec);
-        setMeasuredDimension(width, height);
+    @Override protected void onMeasure(int widthSpec, int heightSpec) {
+        Mode mode = computeMode(MeasureSpec.getSize(widthSpec), MeasureSpec.getSize(heightSpec));
+        if (mode != lastMode) {
+            build(mode);
+            lastMode = mode;
+        }
+        super.onMeasure(widthSpec, heightSpec);
     }
 
-    @Override
-    protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
-        int width = right - left;
-        int height = bottom - top;
-        if (width <= 0 || height <= 0) return;
+    private int dp(float value) { return Math.round(value * getResources().getDisplayMetrics().density); }
 
-        Context ctx = getContext();
-        boolean newNight = GlassThemeColors.isNight(ctx);
-        if (newNight != isNight || getBackground() == null) {
-            refreshAppearance(false);
-        }
-
-        float density = getResources().getDisplayMetrics().density;
-        float rawHeightDp = height / Math.max(0.1f, density);
-        float rawWidthDp = width / Math.max(0.1f, density);
-
-        boolean isCar = GlassDimensions.isCar(ctx);
-        boolean isCompactH = rawHeightDp < 440f;
-        boolean isCompactW = rawWidthDp < 550f;
-
-        int padH = GlassDimensions.dpToPx(ctx, isCompactW ? 10 : 16);
-        int padV = GlassDimensions.dpToPx(ctx, isCompactH ? 6 : 10);
-        int gap = GlassDimensions.dpToPx(ctx, (isCompactH || isCompactW) ? 8 : 12);
-
-        float widthDp = (width - 2 * padH) / Math.max(0.1f, density);
-        float heightDp = height / Math.max(0.1f, density);
-
-        boolean hasHeader = (headerView != null && headerView.getVisibility() != GONE);
-        int headerH = !hasHeader ? 0 : GlassDimensions.dpToPx(ctx, isCar
-                ? (heightDp < 440f ? 28 : (heightDp < 540f ? 30 : 34))
-                : 28);
-        boolean hasQuickBar = (quickBarView != null && quickBarView.getVisibility() != GONE);
-        int quickBarH = !hasQuickBar ? 0 : (isCar
-                ? GlassDimensions.dpToPx(ctx, heightDp < 440f ? 54 : (heightDp < 540f ? 62 : 72))
-                : ((heightDp >= 460f && widthDp >= 550f)
-                        ? GlassDimensions.dpToPx(ctx, 64)
-                        : (heightDp < 360f ? GlassDimensions.dpToPx(ctx, 52) : GlassDimensions.dpToPx(ctx, 56))));
-
-        // Layout Top Header
-        if (hasHeader) {
-            layoutChild(headerView, padH, padV, width - 2 * padH, headerH);
-        }
-
-        // Layout Bottom Quick Bar
-        int quickBarTop = height - padV - quickBarH;
-        if (hasQuickBar) {
-            if (quickBarView instanceof me.aap.fermata.ui.glass.quickbar.GlassQuickBarView) {
-                ((me.aap.fermata.ui.glass.quickbar.GlassQuickBarView) quickBarView).setActiveSlotCount(widthDp < 550f ? 4 : 6);
-            }
-            layoutChild(quickBarView, padH, quickBarTop, width - 2 * padH, quickBarH);
-        }
-
-        // Available Body Area between Header and Quick Bar
-        int bodyTop = hasHeader ? (padV + headerH + gap) : padV;
-        int bodyBottom = hasQuickBar ? (quickBarTop - gap) : (height - padV);
-        int bodyHeight = Math.max(0, bodyBottom - bodyTop);
-        int bodyWidth = Math.max(0, width - 2 * padH);
-
-        Mode mode = computeMode(width, height);
-        this.lastMode = mode;
-
-        // Ensure speedo visibility is properly restored when not in split mode (Fixes P1 defect 3)
-        if (mode != Mode.SPLIT) {
-            if (speedoCard != null && speedoCard.getVisibility() != VISIBLE) {
-                speedoCard.setVisibility(VISIBLE);
-            }
-        }
-
-        switch (mode) {
-            case WIDE: {
-                // Proportional distribution across all 3 cards:
-                // Speedo card takes ~28% of available cards width (bounded between 130dp and 220dp),
-                // while Nav/Weather and Media cards share the remaining width equally.
-                int availCardsWidth = Math.max(0, bodyWidth - 2 * gap);
-                int minSpeedo = GlassDimensions.dpToPx(ctx, 130);
-                int maxSpeedo = GlassDimensions.dpToPx(ctx, 220);
-                int speedoWidth = Math.max(minSpeedo, Math.min(maxSpeedo, Math.round(availCardsWidth * 0.28f)));
-                int remainingWidth = Math.max(0, availCardsWidth - speedoWidth);
-                int navWeatherWidth = remainingWidth / 2;
-                int mediaWidth = remainingWidth - navWeatherWidth;
-
-                int x0 = padH;
-                int x1 = x0 + speedoWidth + gap;
-                int x2 = x1 + navWeatherWidth + gap;
-
-                if (speedoCard != null) layoutChild(speedoCard, x0, bodyTop, speedoWidth, bodyHeight);
-                if (navWeatherCard != null) layoutChild(navWeatherCard, x1, bodyTop, navWeatherWidth, bodyHeight);
-                if (mediaCard != null) layoutChild(mediaCard, x2, bodyTop, mediaWidth, bodyHeight);
-                break;
-            }
-            case SQUARE: {
-                // 2 rows: Row 1 (Speedo + Media), Row 2 (Nav/Weather)
-                int rowHeight = (bodyHeight - gap) / 2;
-                int halfWidth = (bodyWidth - gap) / 2;
-
-                if (speedoCard != null) layoutChild(speedoCard, padH, bodyTop, halfWidth, rowHeight);
-                if (mediaCard != null) layoutChild(mediaCard, padH + halfWidth + gap, bodyTop, halfWidth, rowHeight);
-                if (navWeatherCard != null) layoutChild(navWeatherCard, padH, bodyTop + rowHeight + gap, bodyWidth, rowHeight);
-                break;
-            }
-            case PORTRAIT: {
-                float fontScale = getContext().getResources().getConfiguration().fontScale;
-                int minCardHeight = GlassDimensions.dpToPx(ctx, Math.round(96 * Math.max(1.0f, fontScale)));
-                if (bodyHeight < minCardHeight * 3 + 2 * gap) {
-                    // Height-constrained portrait: Prioritize NavWeather and Media cards, hide Speedo to preserve minimum touch targets
-                    if (speedoCard != null) speedoCard.setVisibility(GONE);
-                    int rowHeight = (bodyHeight - gap) / 2;
-                    if (navWeatherCard != null) {
-                        navWeatherCard.setVisibility(VISIBLE);
-                        layoutChild(navWeatherCard, padH, bodyTop, bodyWidth, rowHeight);
-                    }
-                    if (mediaCard != null) {
-                        mediaCard.setVisibility(VISIBLE);
-                        layoutChild(mediaCard, padH, bodyTop + rowHeight + gap, bodyWidth, rowHeight);
-                    }
-                } else {
-                    if (speedoCard != null && speedoCard.getVisibility() != VISIBLE) {
-                        speedoCard.setVisibility(VISIBLE);
-                    }
-                    int rowHeight = (bodyHeight - 2 * gap) / 3;
-                    int y0 = bodyTop;
-                    int y1 = y0 + rowHeight + gap;
-                    int y2 = y1 + rowHeight + gap;
-
-                    if (navWeatherCard != null) layoutChild(navWeatherCard, padH, y0, bodyWidth, rowHeight);
-                    if (mediaCard != null) layoutChild(mediaCard, padH, y1, bodyWidth, rowHeight);
-                    if (speedoCard != null) layoutChild(speedoCard, padH, y2, bodyWidth, rowHeight);
-                }
-                break;
-            }
-            case SPLIT: {
-                // 2 columns prioritizing Nav & Media; Speedo hidden
-                int halfWidth = (bodyWidth - gap) / 2;
-                if (speedoCard != null) speedoCard.setVisibility(GONE);
-                if (navWeatherCard != null) {
-                    navWeatherCard.setVisibility(VISIBLE);
-                    layoutChild(navWeatherCard, padH, bodyTop, halfWidth, bodyHeight);
-                }
-                if (mediaCard != null) {
-                    mediaCard.setVisibility(VISIBLE);
-                    layoutChild(mediaCard, padH + halfWidth + gap, bodyTop, halfWidth, bodyHeight);
-                }
-                break;
-            }
-        }
+    private GradientDrawable background(int color, int radius) {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(color);
+        d.setCornerRadius(dp(radius));
+        d.setStroke(dp(1), 0x14FFFFFF);
+        return d;
     }
 
-    private void layoutChild(View child, int l, int t, int w, int h) {
-        if (child == null || child.getVisibility() == GONE) return;
-        child.measure(MeasureSpec.makeMeasureSpec(Math.max(0, w), MeasureSpec.EXACTLY),
-                MeasureSpec.makeMeasureSpec(Math.max(0, h), MeasureSpec.EXACTLY));
-        child.layout(l, t, l + w, t + h);
+    private GradientDrawable gradientBackground(int start, int end, int stroke, int radius) {
+        GradientDrawable d = new GradientDrawable(
+                GradientDrawable.Orientation.LEFT_RIGHT, new int[]{start, end});
+        d.setCornerRadius(dp(radius));
+        d.setStroke(dp(1), stroke);
+        return d;
+    }
+
+    private void detach(View view) {
+        if (view != null && view.getParent() instanceof ViewGroup parent) parent.removeView(view);
+    }
+
+    private LinearLayout column() {
+        LinearLayout l = new LinearLayout(getContext());
+        l.setOrientation(LinearLayout.VERTICAL);
+        return l;
+    }
+
+    private void add(LinearLayout parent, View child, int height, int bottomMargin) {
+        if (child == null) return;
+        detach(child);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, height < 0 ? height : dp(height));
+        lp.bottomMargin = dp(bottomMargin);
+        parent.addView(child, lp);
+    }
+
+    private TextView button(String symbol, int label, Runnable action) {
+        TextView v = new TextView(getContext());
+        v.setText(symbol + "  " + getContext().getString(label));
+        v.setTextColor(Color.WHITE);
+        v.setTextSize(14);
+        v.setTypeface(Typeface.DEFAULT_BOLD);
+        v.setGravity(Gravity.CENTER_VERTICAL);
+        v.setPadding(dp(16), 0, dp(16), 0);
+        v.setBackground(background(0xFF1A1C22, 18));
+        v.setContentDescription(getContext().getString(label));
+        v.setOnClickListener(view -> { if (action != null) action.run(); });
+        return v;
+    }
+
+    private TextView railButton(String symbol, int label, Runnable action) {
+        TextView v = new TextView(getContext());
+        v.setText(symbol);
+        v.setTextColor(0xFFE9F7EF);
+        v.setTextSize(20);
+        v.setGravity(Gravity.CENTER);
+        v.setBackground(background(0xFF1A1C22, 18));
+        v.setContentDescription(getContext().getString(label));
+        v.setOnClickListener(view -> { if (action != null) action.run(); });
+        return v;
+    }
+
+    private View status() {
+        TextClock clock = new TextClock(getContext());
+        clock.setFormat12Hour("HH:mm");
+        clock.setFormat24Hour("HH:mm");
+        clock.setTextColor(0xFFE9F7EF);
+        clock.setTextSize(14);
+        clock.setTypeface(Typeface.DEFAULT_BOLD);
+        clock.setGravity(Gravity.CENTER_VERTICAL);
+        clock.setPadding(dp(16), 0, dp(16), 0);
+        clock.setBackground(background(0xFF1E3930, 20));
+        clock.setContentDescription(getContext().getString(R.string.bento_status));
+        return clock;
+    }
+
+    private View tvCard() {
+        LinearLayout card = column();
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(dp(20), dp(12), dp(20), dp(12));
+        card.setBackground(background(0xFF1A1C22, 22));
+        TextView title = new TextView(getContext());
+        title.setText(R.string.bento_tv_title);
+        title.setTextColor(Color.WHITE);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setTextSize(20);
+        card.addView(title);
+        TextView subtitle = new TextView(getContext());
+        subtitle.setText(R.string.bento_tv_subtitle);
+        subtitle.setTextColor(0xFFB7C7BF);
+        subtitle.setTextSize(13);
+        card.addView(subtitle);
+        card.setContentDescription(getContext().getString(R.string.bento_tv_title));
+        card.setOnClickListener(v -> { if (tvAction != null) tvAction.run(); });
+        return card;
+    }
+
+    private void build(Mode mode) {
+        detach(headerView); detach(speedoCard); detach(navWeatherCard); detach(mediaCard); detach(quickBarView);
+        removeAllViews();
+        setBackgroundColor(0xFF121316);
+        if (quickBarView != null) {
+            quickBarView.setBackground(background(0xFF1A1C22, 22));
+        }
+        if (navWeatherCard != null) {
+            navWeatherCard.setBackground(gradientBackground(0xFF132A24, 0xFF162022, 0xFF34D399, 22));
+        }
+        if (mediaCard != null) {
+            mediaCard.setBackground(gradientBackground(0xFF282016, 0xFF1A1C22, 0xFFFBBF24, 22));
+        }
+        boolean mobile = mode == Mode.PORTRAIT;
+        if (speedoCard != null) speedoCard.setVisibility(mode == Mode.SPLIT ? GONE : VISIBLE);
+        LinearLayout root = column();
+        root.setPadding(dp(12), dp(8), dp(12), dp(8));
+        addView(root, new FrameLayout.LayoutParams(-1, -1));
+        if (mobile) {
+            add(root, headerView != null ? headerView : status(), 40, 10);
+            ScrollView scroll = new ScrollView(getContext());
+            scroll.setFillViewport(false);
+            scroll.setClipToPadding(false);
+            LinearLayout content = column();
+            scroll.addView(content);
+            root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+            add(content, tvCard(), 150, 10);
+            add(content, navWeatherCard, 250, 10);
+            add(content, mediaCard, 220, 10);
+            add(content, button("▦", R.string.bento_channels, tvAction), 56, 10);
+            add(content, button("≋", R.string.bento_audio_settings, settingsAction), 56, 10);
+            add(content, speedoCard, 180, 10);
+            if (voiceAction != null) add(content, button("●", R.string.bento_voice, voiceAction), 56, 10);
+            add(content, button("⚙", R.string.bento_settings, settingsAction), 56, 10);
+            add(root, quickBarView, 60, 0);
+        } else {
+            LinearLayout row = new LinearLayout(getContext());
+            root.addView(row, new LinearLayout.LayoutParams(-1, 0, 1));
+            LinearLayout rail = column();
+            LinearLayout.LayoutParams railLp = new LinearLayout.LayoutParams(dp(74), -1);
+            railLp.rightMargin = dp(10);
+            row.addView(rail, railLp);
+            add(rail, status(), 40, 8);
+            add(rail, railButton("⌖", R.string.glass_nav_header, null), 44, 8);
+            add(rail, railButton("▣", R.string.bento_channels, tvAction), 44, 8);
+            add(rail, railButton("♫", R.string.bento_audio_settings, settingsAction), 44, 8);
+            add(rail, railButton("⚙", R.string.bento_settings, settingsAction), 44, 8);
+            if (voiceAction != null) add(rail, railButton("●", R.string.bento_voice, voiceAction), 48, 8);
+            LinearLayout center = column();
+            LinearLayout.LayoutParams centerLp = new LinearLayout.LayoutParams(0, -1, 1.4f);
+            centerLp.rightMargin = dp(10);
+            row.addView(center, centerLp);
+            add(center, tvCard(), 100, 8);
+            if (mediaCard != null) {
+                detach(mediaCard);
+                center.addView(mediaCard, new LinearLayout.LayoutParams(-1, 0, 1));
+            }
+            LinearLayout side = column();
+            row.addView(side, new LinearLayout.LayoutParams(0, -1, 1));
+            if (navWeatherCard != null) {
+                detach(navWeatherCard);
+                LinearLayout.LayoutParams navLp = new LinearLayout.LayoutParams(-1, 0, 1);
+                navLp.bottomMargin = dp(8);
+                side.addView(navWeatherCard, navLp);
+            }
+            if (mode != Mode.SPLIT && speedoCard != null) {
+                detach(speedoCard);
+                side.addView(speedoCard, new LinearLayout.LayoutParams(-1, 0, 1));
+            }
+            add(side, button("≋", R.string.bento_audio_settings, settingsAction), 48, 0);
+            add(root, quickBarView, 56, 0);
+        }
     }
 }

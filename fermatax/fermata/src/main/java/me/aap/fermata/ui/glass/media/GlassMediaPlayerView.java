@@ -28,6 +28,13 @@ import me.aap.fermata.ui.glass.theme.GlassThemeColors;
  */
 public class GlassMediaPlayerView extends FrameLayout {
 
+    private static android.graphics.drawable.Drawable createCockpitBackground(Context context, boolean night) {
+        android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
+        d.setColor(night ? 0xFF59401F : 0xFFFFE6B4);
+        d.setCornerRadius(GlassDimensions.dpToPx(context, 22));
+        return d;
+    }
+
     private boolean isNight;
     private GlassThemeColors colors;
 
@@ -85,7 +92,7 @@ public class GlassMediaPlayerView extends FrameLayout {
     }
 
     private void initView(Context context) {
-        setBackground(GlassDrawables.createGlassCardDrawable(context, GlassDimensions.CARD_RADIUS_DP, isNight));
+        setBackground(createCockpitBackground(context, isNight));
         int padH = GlassDimensions.dpToPx(context, 12);
         int padV = GlassDimensions.dpToPx(context, 10);
         setPadding(padH, padV, padH, padV);
@@ -216,19 +223,21 @@ public class GlassMediaPlayerView extends FrameLayout {
         transportBar.setLayoutParams(transLp);
 
         btnFavorite = createTransportButton(context, "♥", colors.getTextSecondary());
+        btnFavorite.setContentDescription(context.getString(R.string.favorites_add));
         btnFavorite.setOnClickListener(v -> {
             if (controller != null) controller.toggleFavorite();
         });
         transportBar.addView(btnFavorite);
 
         btnPrev = createTransportButton(context, "⏮", colors.getTextPrimary());
+        btnPrev.setContentDescription(context.getString(R.string.prev));
         btnPrev.setOnClickListener(v -> {
             if (controller != null) controller.skipPrevious();
         });
         transportBar.addView(btnPrev);
 
         // Center Play/Pause Button
-        int playTargetDp = me.aap.fermata.BuildConfig.AUTO ? 46 : 42;
+        int playTargetDp = 48;
         int playBtnSize = GlassDimensions.dpToPx(context, playTargetDp);
         int playColor = isNight ? Color.WHITE : colors.getTextPrimary();
         btnPlayPause = new TextView(context);
@@ -254,6 +263,7 @@ public class GlassMediaPlayerView extends FrameLayout {
         transportBar.addView(btnPlayPause);
 
         btnNext = createTransportButton(context, "⏭", colors.getTextPrimary());
+        btnNext.setContentDescription(context.getString(R.string.next));
         btnNext.setOnClickListener(v -> {
             if (controller != null) controller.skipNext();
         });
@@ -268,7 +278,7 @@ public class GlassMediaPlayerView extends FrameLayout {
         this.isNight = GlassThemeColors.isNight(context);
         this.colors = GlassThemeColors.get(context, isNight);
 
-        setBackground(GlassDrawables.createGlassCardDrawable(context, GlassDimensions.CARD_RADIUS_DP, isNight));
+        setBackground(createCockpitBackground(context, isNight));
 
         if (tvHeader != null) {
             tvHeader.setTextColor(colors.getTextSecondary());
@@ -301,7 +311,7 @@ public class GlassMediaPlayerView extends FrameLayout {
             btnNext.setTextColor(colors.getTextPrimary());
         }
         if (btnPlayPause != null) {
-            int playTargetDp = me.aap.fermata.BuildConfig.AUTO ? 46 : 42;
+            int playTargetDp = 48;
             int playColor = isNight ? Color.WHITE : colors.getTextPrimary();
             btnPlayPause.setTextColor(playColor);
             btnPlayPause.setBackground(GlassDrawables.createGlassPillDrawable(context, playTargetDp / 2f, isNight));
@@ -341,7 +351,7 @@ public class GlassMediaPlayerView extends FrameLayout {
         tv.setTextSize(17f);
         tv.setTextColor(color);
         tv.setGravity(Gravity.CENTER);
-        int targetHeightDp = me.aap.fermata.BuildConfig.AUTO ? 44 : 40;
+        int targetHeightDp = 48;
         int heightPx = GlassDimensions.dpToPx(context, targetHeightDp);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, heightPx, 1.0f);
         tv.setLayoutParams(lp);
@@ -511,6 +521,12 @@ public class GlassMediaPlayerView extends FrameLayout {
         }
 
         btnFavorite.setTextColor(controller.isFavorite() ? Color.RED : colors.getTextSecondary());
+        btnFavorite.setContentDescription(getContext().getString(
+                controller.isFavorite() ? R.string.favorites_remove : R.string.favorites_add));
+        btnPlayPause.setContentDescription(getContext().getString(
+                state == GlassMediaPlayerController.PresentationState.IDLE_NO_RECENT
+                        ? R.string.glass_media_browse_library
+                        : controller.isPlaying() ? R.string.pause : R.string.play));
 
         if (controlOnly == null && controller.isSeekable()
                 && state != GlassMediaPlayerController.PresentationState.LIVE
