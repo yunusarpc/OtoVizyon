@@ -279,13 +279,14 @@ public class XfProjectionUi implements ProjectionUi, CarActivityHost, XfProjHost
 		// The presentation's context: the projected display's metrics, and windows go on that display.
 		a.setContext(w.getContext());
 		a.attach(this);
+		// Set before the activity picks its first screen: it tells a projected UI apart
+		me.aap.fermata.ui.policy.BackNavigationPolicy.setCarRootBack(rootBack);
 		a.onCreate(null);
 		w.show();
 		stopped = false;
 		a.onStart();
 		a.onResume();
 		a.onPostResume();
-		me.aap.fermata.ui.policy.BackNavigationPolicy.setCarRootBack(rootBack);
 		addPlaybackListener(pipPlayback);
 		me.aap.fermata.xf.XfLog.i(TAG, "car UI started ("+ info.getWidth() + "x" + info.getHeight() + ", " +
 				info.getDensityDpi() + "dpi, pad l" + l.getPadLeft() + " t" + l.getPadTop() + " r" + l.getPadRight() +

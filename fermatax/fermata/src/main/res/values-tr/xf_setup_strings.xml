@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="ExtraTranslation,Untranslatable">
+    <string name="xf_setup_title" translatable="false">Araç kurulumunu denetle</string>
+    <string name="xf_setup_title_guided" translatable="false">Araç kurulumu</string>
+    <string name="xf_setup_entry_ok" translatable="false">Her şey hazır</string>
+    <string name="xf_setup_entry_fail" translatable="false">%1$d düzeltilecek. Ne ve nasıl olduğunu görmek için dokunun</string>
+    <string name="xf_setup_entry_warn" translatable="false">Çalışıyor. %1$d isteğe bağlı adım kaldı</string>
+    <string name="xf_setup_intro" translatable="false">Yeşil: hazır. Kehribar: isteğe bağlı veya denetlenmedi. Kırmızı: düzeltilmeli. Düzeltmek için satıra dokunun.</string>
+    <string name="xf_setup_guided_start" translatable="false">Adım adım kur</string>
+    <string name="xf_setup_guided_start_sub" translatable="false">Doğru sırayla, birer adım</string>
+    <string name="xf_setup_next" translatable="false">Sonraki adım: %1$s</string>
+    <string name="xf_setup_skip" translatable="false">Bu adımı atla</string>
+    <string name="xf_setup_skip_sub" translatable="false">Aşağıdaki listede kalır; sonra yapabilirsiniz</string>
+    <string name="xf_setup_all_done" translatable="false">Tamamlandı</string>
+    <string name="xf_setup_all_done_sub" translatable="false">Yapılacak bir şey kalmadı. Kapatmak için dokunun</string>
+    <string name="xf_setup_skipped" translatable="false">atlandı</string>
+    <string name="xf_setup_copy" translatable="false">Raporu kopyala</string>
+    <string name="xf_setup_copy_sub" translatable="false">Destek için bu liste metin olarak. Wi‑Fi adı, adres, Bluetooth adı, hesap veya sertifika adı içermez</string>
+    <string name="xf_setup_copied" translatable="false">Rapor kopyalandı</string>
+    <string name="xf_setup_tap" translatable="false">Dokunun: %1$s</string>
+    <string name="xf_setup_do_change" translatable="false">değiştir</string>
+    <string name="xf_setup_do_open" translatable="false">ayarı aç</string>
+    <string name="xf_setup_do_allow" translatable="false">izin ver</string>
+    <string name="xf_setup_do_turn_on" translatable="false">aç</string>
+    <string name="xf_setup_do_turn_off" translatable="false">kapat</string>
+    <string name="xf_setup_do_install" translatable="false">yükle</string>
+    <string name="xf_setup_do_fix" translatable="false">düzelt</string>
+    <string name="xf_setup_do_did_it" translatable="false">Yaptım</string>
+    <string name="xf_setup_do_set_up" translatable="false">kur</string>
+    <string name="xf_setup_do_pair" translatable="false">yeniden eşleştir</string>
+    <string name="xf_setup_do_start" translatable="false">şimdi başlat</string>
+    <string name="xf_setup_do_import" translatable="false">içe aktar</string>
+    <string name="xf_setup_mode_title" translatable="false">Nasıl bağlanıyorsunuz?</string>
+    <string name="xf_setup_mode_aa" translatable="false">Android Auto (her zamanki yol)</string>
+    <string name="xf_setup_mode_proj_cable" translatable="false">xFermaTube Projection, şimdilik kabloyla (ana ekran, araç sesi, Waze)</string>
+    <string name="xf_setup_mode_proj_wireless" translatable="false">xFermaTube Projection, kabloyla veya aracın Wi-Fi’si üzerinden (ana ekran, araç sesi, Waze)</string>
+    <string name="xf_setup_wireless_title" translatable="false">Kablosuz bağlantı</string>
+    <string name="xf_setup_wireless_on" translatable="false">Bluetooth ve Yakındaki cihazlar izni verildi: araç telefonu kablosuz bulabilir</string>
+    <string name="xf_setup_wireless_off" translatable="false">Kablosuz için Bluetooth ve Yakındaki cihazlar iznini verin (dokunun). Kablo bunlar olmadan çalışır</string>
+    <string name="xf_setup_weather_city" translatable="false">Açık: seçtiğiniz şehrin hava durumu, konum kullanılmaz</string>
+    <string name="xf_setup_cancel" translatable="false">İptal</string>
+    <string name="xf_setup_aa_title" translatable="false">Android Auto uygulaması</string>
+    <string name="xf_setup_aa_on" translatable="false">Açık</string>
+    <string name="xf_setup_aa_off" translatable="false">Kapalı. Android Auto modu için gerekli: Uygulama bilgisi’nden açın (Etkinleştir)</string>
+    <string name="xf_setup_aa_missing" translatable="false">Yüklü değil. Android Auto modu için gerekli: Play Store’dan yükleyin</string>
+    <string name="xf_setup_aa_on_proj" translatable="false">Açık. Aracı önce o aldığı için Projection çalışamaz: Uygulama bilgisi’nden kapatın (Devre dışı bırak)</string>
+    <string name="xf_setup_aa_off_proj" translatable="false">Kapalı, Projection için gerektiği gibi</string>
+    <string name="xf_setup_aa_missing_ok" translatable="false">Yüklü değil: Projection için yapılacak bir şey yok</string>
+    <string name="xf_setup_install_title" translatable="false">Uygulama Android Auto’da görünür</string>
+    <string name="xf_setup_install_good" translatable="false">Evet: yükleme kaydı Android Auto’nun kabul ettiği gibi</string>
+    <string name="xf_setup_install_bad" translatable="false">Hayır: Android Auto bu yükleme kaydıyla video uygulamasını gizler. Şimdi düzelt doğru şekilde yeniden yükler (ayarlar korunur)</string>
+    <string name="xf_setup_install_bad_manual" translatable="false">Hayır: Android Auto bu yükleme kaydıyla video uygulamasını gizler. Kaldırıp AAenabler ile yükleyin</string>
+    <string name="xf_setup_install_unknown" translatable="false">Belirsiz. Araçta yalnızca ses girdisi görünüyorsa düzeltin</string>
+    <string name="xf_setup_sources_title" translatable="false">Android Auto: Bilinmeyen kaynaklar</string>
+    <string name="xf_setup_sources_todo" translatable="false">Uygulama bunu okuyamaz. Android Auto ayarlarında: Sürüm’e 10 kez dokunun, sonra ⋮ → Geliştirici ayarları → Bilinmeyen kaynaklar. Ardından buraya dokunun</string>
+    <string name="xf_setup_sources_done" translatable="false">Açtınız. Araçta video simgesi görünmüyorsa tekrar denetleyin</string>
+    <string name="xf_setup_pairing_title" translatable="false">Araç sesi ve Waze: kurulum</string>
+    <string name="xf_setup_pairing_root" translatable="false">Root ile kur</string>
+    <string name="xf_setup_pairing_ok" translatable="false">Bu telefonla eşleştirildi, anahtar mevcut</string>
+    <string name="xf_setup_pairing_none" translatable="false">İsteğe bağlı: araçta telefon sesi ve bölünmüş ekranda Waze. Tek seferlik kurulum, 2 dk, Wi‑Fi gerekir</string>
+    <string name="xf_setup_pairing_no_key" translatable="false">Eşleştirme anahtarı eksik, sonraki başlatma başarısız olur. Bir kez daha eşleştirin (2 dk, Wi‑Fi gerekir)</string>
+    <string name="xf_setup_dev_title" translatable="false">Geliştirici seçenekleri ve USB hata ayıklama</string>
+    <string name="xf_setup_dev_on" translatable="false">İkisi de açık (araç sesi ve Waze için gerekli). Bazı banka uygulamaları bundan şikâyet eder</string>
+    <string name="xf_setup_dev_off" translatable="false">Geliştirici seçenekleri kapalı, araç sesi ve Waze başlayamaz. Açmak için Yapım numarası’na 7 kez dokunun</string>
+    <string name="xf_setup_dev_adb_off" translatable="false">USB hata ayıklama kapalı: Geliştirici seçeneklerinden açın, yoksa araç sesi ve Waze yeniden başlatmadan sonra başlamaz</string>
+    <string name="xf_setup_dev_adb_off_auto" translatable="false">USB hata ayıklama kapalı. Uygulama araç sesi ve Waze’i başlatırken kendisi açar</string>
+    <string name="xf_setup_dev_unknown" translatable="false">Bu telefonda okunamıyor</string>
+    <string name="xf_setup_wss_title" translatable="false">Yeniden başlatmadan sonra otomatik başlatma</string>
+    <string name="xf_setup_wss_on" translatable="false">İzinli: Kablosuz hata ayıklama gerektiğinde kendiliğinden açılır</string>
+    <string name="xf_setup_wss_off" translatable="false">İzinsiz: yeniden başlatmadan sonra Şimdi başlat’tan önce Kablosuz hata ayıklamayı elle açın (“Bu ağda her zaman izin ver”i işaretleyin). Yeniden eşleştirmek izin verebilir</string>
+    <string name="xf_setup_helper_title" translatable="false">Araç sesi ve Waze: çalışıyor</string>
+    <string name="xf_setup_notif_title" translatable="false">Bildirimler</string>
+    <string name="xf_setup_notif_on" translatable="false">Açık: eşleştirme kodu ve “başlatılamadı” uyarısı gösterilebilir</string>
+    <string name="xf_setup_notif_off" translatable="false">Kapalı: eşleştirme kodu Kablosuz hata ayıklamanın yanındaki kurulum ekranına yine yazılabilir. Bildirime yazmak için açın</string>
+    <string name="xf_setup_mic_title" translatable="false">Otomatik senkron için mikrofon</string>
+    <string name="xf_setup_mic_on" translatable="false">İzinli: otomatik senkron aracın ses gecikmesini kendisi ölçer</string>
+    <string name="xf_setup_mic_off" translatable="false">İsteğe bağlı: otomatik senkron birkaç saniye araç hoparlörlerini dinleyip ses gecikmesini kendisi ayarlar. Yalnızca ses yüksekliği karşılaştırılır; ses saklanmaz veya gönderilmez. İzin vermezseniz gecikmeyi elle ayarlayın</string>
+    <string name="xf_setup_hint_wireless" translatable="false">İzinler → Yakındaki cihazlar → İzin ver</string>
+    <string name="xf_setup_hint_mic" translatable="false">İzinler → Mikrofon → İzin ver</string>
+    <string name="xf_setup_cert_on" translatable="false">Kayıtlı</string>
+    <string name="xf_setup_cert_none" translatable="false">Yok. Yalnızca katı araç ünitelerinde gerekir; araç Projection’da bağlanmıyorsa içe aktarın</string>
+    <string name="xf_setup_play_store_failed" translatable="false">Play Store açılamadı. Android Auto’yu Play Store’dan elle yükleyin</string>
+</resources>

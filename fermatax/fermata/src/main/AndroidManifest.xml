@@ -13,12 +13,10 @@
          (speedometer/trip, weather, local files, mirror, car apps over ADB, TV channels),
          so they are not requested. The code checks each permission before use. tools:node="remove"
          also drops copies merged in from libraries and feature modules. -->
-    <uses-permission
-        android:name="android.permission.READ_MEDIA_AUDIO"
-        tools:node="remove" />
-    <!-- xFermaTube: "Files" plays the videos kept on the phone. Only the videos (before Android 13:
-         the shared storage, there is nothing narrower); not the music, not "all files". Asked for
-         when the owner first opens Files or adds a folder, never before. -->
+    <!-- "Files" plays the videos kept on the phone and "Radio and Music" the music (before Android 13:
+         the shared storage, there is nothing narrower); not "all files". Asked for when the owner
+         first opens them, never before. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
@@ -121,6 +119,7 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_descriptor"
         android:icon="@drawable/launcher"
+        android:roundIcon="@drawable/launcher"
         android:label="@string/app_name"
         android:launchMode="singleTop"
         android:requestLegacyExternalStorage="true"
@@ -337,6 +336,11 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+
+        <service
+            android:name="me.aap.fermata.media.service.WebAudioKeepAliveService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
 
         <service
             android:name="me.aap.fermata.ui.glass.speedo.TripTrackingService"

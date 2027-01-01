@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="ExtraTranslation,Untranslatable">
+    <string name="car_apps_mode_this_phone" translatable="false">Bu telefonda kur</string>
+    <string name="car_apps_mode_this_phone_note" translatable="false">Araç sesi ve Waze bu telefonda Kablosuz hata ayıklama ile kurulur. Bilgisayar ve root gerekmez. Wi‑Fi’de yaklaşık 2 dakika sürer.</string>
+    <string name="car_apps_setup_debug_note" translatable="false">Önceden bilin: araç sesi ve Waze kullanılırken Geliştirici seçenekleri ve USB hata ayıklama açık kalır, başlatılırken Kablosuz hata ayıklama açılır. Bazı uygulamalar (özellikle banka, ödeme veya iş uygulamaları) bunlar açıkken uyarır ya da açılmaz. Geri almak için Ayarlar &gt; Araç sesi ve Waze bölümünde Telefon uygulamalarını kullan’ı kapatın, sonra telefonun Ayarlar’ında Geliştirici seçeneklerini kapatın (Sistem &gt; Geliştirici seçenekleri). Araç sesi ve Waze yeniden kurana kadar durur.</string>
+    <string name="car_apps_mode_advanced" translatable="false">Gelişmiş</string>
+    <string name="car_apps_setup_notif_found" translatable="false">Eşleştirme penceresindeki 6 haneli kodu buraya yazın</string>
+    <string name="car_apps_setup_checking" translatable="false">Önceki eşleştirme denetleniyor…</string>
+    <string name="car_apps_setup_starting" translatable="false">Eşleştirildi. Araç sesi ve Waze başlatılıyor…</string>
+    <string name="car_apps_setup_done_no_grant" translatable="false">Eşleştirildi ancak telefon otomatik başlatmaya izin vermedi: Ayarlar &gt; Araç sesi ve Waze bölümünde Şimdi başlat’tan önce Kablosuz hata ayıklamayı açın (“Bu ağda her zaman izin ver”i işaretleyin).</string>
+    <string name="car_apps_setup_done_not_started" translatable="false">Eşleştirildi ancak araç sesi ve Waze henüz başlamadı. Wi‑Fi’deyken Ayarlar &gt; Araç sesi ve Waze bölümünde Şimdi başlat’a dokunun.</string>
+    <string name="car_apps_setup_wifi_first" translatable="false">Önce Wi‑Fi’ye bağlanın. Eşleştirme, yalnızca Wi‑Fi’de çalışan Kablosuz hata ayıklamayı kullanır.</string>
+    <string name="car_apps_setup_open_wifi" translatable="false">Wi‑Fi’yi aç</string>
+    <string name="car_apps_setup_wifi_path" translatable="false">Ayarlar &gt; Wi‑Fi bölümünü açıp bir ağa bağlanın.</string>
+    <string name="car_apps_setup_allow_network" translatable="false">Kablosuz hata ayıklamayı açtığınızda Android “Bu ağda kablosuz hata ayıklamaya izin verilsin mi?” diye sorar: “Bu ağda her zaman izin ver”i işaretleyip İzin ver’e dokunun. İşaretlemezseniz araç sesi ve Waze bu Wi‑Fi’de kendiliğinden başlayamaz.</string>
+    <string name="car_apps_setup_code_hint_beside" translatable="false">Geliştirici seçenekleri bu ekranın yanında açılır. Kablosuz hata ayıklama’ya, sonra “Cihazı eşleştirme koduyla eşleştir”e dokunun: kod sağda görünür. Buraya yazın.</string>
+    <string name="car_apps_setup_code_hint" translatable="false">Geliştirici seçeneklerinde Kablosuz hata ayıklama’ya, sonra “Cihazı eşleştirme koduyla eşleştir”e dokunun. 6 haneli kodu üstte beliren xFermaTube bildirimine ya da ekran yan yana açık kalıyorsa (bölünmüş ekran) buraya yazın.</string>
+    <string name="car_apps_setup_code_field" translatable="false">6 haneli eşleştirme kodu</string>
+    <string name="car_apps_setup_pair" translatable="false">Eşleştir</string>
+</resources>

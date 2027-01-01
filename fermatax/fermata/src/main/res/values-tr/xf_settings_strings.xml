@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="ExtraTranslation,Untranslatable">
+    <string name="xf_set_status_title" translatable="false">Araç kurulumu</string>
+    <string name="xf_set_status_ok" translatable="false">Her şey hazır · tekrar denetlemek için dokunun</string>
+    <string name="xf_set_status_fail" translatable="false">%1$d düzeltilecek · sıradaki: %2$s</string>
+    <string name="xf_set_status_warn" translatable="false">%1$d denetlenecek · sıradaki: %2$s</string>
+    <string name="xf_set_sec_sound" translatable="false">Ses ve görüntü</string>
+    <string name="xf_set_sec_youtube" translatable="false">YouTube</string>
+    <string name="xf_set_sec_car_screen" translatable="false">Araç ekranı</string>
+    <string name="xf_set_sec_connect" translatable="false">Araca bağlan</string>
+    <string name="xf_set_sec_voice" translatable="false">Araçta ses ve telefon</string>
+    <string name="xf_set_sec_app" translatable="false">Uygulama</string>
+    <string name="xf_set_sec_connect_sub" translatable="false">Araç kurulumu, Android Auto veya Projection, kablosuz</string>
+    <string name="xf_set_sec_connect_sub_plain" translatable="false">Android Auto veya Projection, kablosuz</string>
+    <string name="xf_set_sec_sound_sub" translatable="false">Her bağlantı için gecikme, kamera testi</string>
+    <string name="xf_set_sec_sound_sub_plain" translatable="false">Her bağlantı için gecikme</string>
+    <string name="xf_set_sec_youtube_sub" translatable="false">Hesap, video kalitesi, reklamlar ve SponsorBlock</string>
+    <string name="xf_set_sec_youtube_sub_plain" translatable="false">Hesap, YouTube ayarları</string>
+    <string name="xf_set_sec_car_screen_sub" translatable="false">Ana ekran, bölünmüş ekran, menü düğmeleri, görünüm</string>
+    <string name="xf_set_sec_voice_sub" translatable="false">Sesli asistan, aramalar, hava durumu, araç sesi, Waze</string>
+    <string name="xf_set_sec_voice_sub_car" translatable="false">Sesli asistan, aramalar, hava durumu</string>
+    <string name="xf_set_sec_voice_sub_helper" translatable="false">Araç sesi, Waze</string>
+    <string name="xf_set_sec_app_sub" translatable="false">Dil, güncellemeler, yardım, hakkında</string>
+    <string name="xf_set_sync" translatable="false">Ses ve görüntüyü eşitle</string>
+    <string name="xf_set_sync_sub" translatable="false">Kamera testi: araç gecikmesini ölçer</string>
+    <string name="xf_set_delay_usb" translatable="false">USB kablosu</string>
+    <string name="xf_set_delay_wifi" translatable="false">Wi-Fi (Android Auto)</string>
+    <string name="xf_set_delay_proj" translatable="false">Projection</string>
+    <string name="xf_set_delay_ms" translatable="false">%1$d ms</string>
+    <string name="xf_set_delay_header" translatable="false">Görüntü şu kadar geç gösterilir</string>
+    <string name="xf_set_delay_aa_sub" translatable="false">Araçtaki YouTube saklar: orada ⏱ − / + ile değiştirin</string>
+    <string name="xf_set_delay_proj_sub" translatable="false">Sıfırın altında ses bekler</string>
+    <string name="xf_set_delay_missing" translatable="false">USB veya Wi-Fi için henüz gecikme kaydedilmedi: araçtaki ilk senkrondan sonra burada görünür.</string>
+    <string name="xf_set_delay_less" translatable="false">Az</string>
+    <string name="xf_set_delay_more" translatable="false">Çok</string>
+    <string name="xf_set_measure" translatable="false">Kamerayla ölç</string>
+    <string name="xf_set_measure_sub" translatable="false">Telefonu araç ekranına tutun</string>
+    <string name="xf_set_on_video" translatable="false">Videoda</string>
+    <string name="xf_set_account" translatable="false">Hesap</string>
+    <string name="xf_set_quality" translatable="false">Video kalitesi</string>
+    <string name="xf_set_quality_highest" translatable="false">En yüksek, %1$s’e kadar</string>
+    <string name="xf_set_quality_auto" translatable="false">YouTube karar verir</string>
+    <string name="xf_set_quality_note" translatable="false">Sınır yalnızca en yüksek kalite açıkken uygulanır. Düşük sınır daha az mobil veri kullanır.</string>
+    <string name="xf_set_yt_page" translatable="false">Reklamlar, SponsorBlock, tam ekran</string>
+    <string name="xf_set_dash" translatable="false">Ana ekran ve bölme</string>
+    <string name="xf_set_dash_sum" translatable="false">Başlangıç: %1$s · yan uygulama %2$s · %%%3$d</string>
+    <string name="xf_set_start" translatable="false">Araç ekranı şununla başlar</string>
+    <string name="xf_set_start_dashboard" translatable="false">Ana ekran</string>
+    <string name="xf_set_start_split" translatable="false">Bölünmüş ekran</string>
+    <string name="xf_set_side_app" translatable="false">Yan uygulama</string>
+    <string name="xf_set_side_app_missing" translatable="false">Yüklü değil · başka birini seçin</string>
+    <string name="xf_set_split_width" translatable="false">Bölmede bizim tarafımız</string>
+    <string name="xf_set_dash_tiles_note" translatable="false">Ana ekran kutuları: düzenlemek için araç ekranında bir kutuya basılı tutun.</string>
+    <string name="xf_set_rail" translatable="false">Menü ve Geri düğmeleri</string>
+    <string name="xf_set_rail_sum" translatable="false">%1$s · %2$s · %3$s · boşta %4$s</string>
+    <string name="xf_set_edge" translatable="false">Kenar</string>
+    <string name="xf_set_edge_left" translatable="false">Sol</string>
+    <string name="xf_set_edge_right" translatable="false">Sağ</string>
+    <string name="xf_set_place" translatable="false">Konum</string>
+    <string name="xf_set_place_top" translatable="false">Üst</string>
+    <string name="xf_set_place_middle" translatable="false">Orta</string>
+    <string name="xf_set_place_bottom" translatable="false">Alt</string>
+    <string name="xf_set_size" translatable="false">Boyut</string>
+    <string name="xf_set_size_small" translatable="false">Küçük</string>
+    <string name="xf_set_size_medium" translatable="false">Orta</string>
+    <string name="xf_set_size_large" translatable="false">Büyük</string>
+    <string name="xf_set_size_xlarge" translatable="false">Çok büyük</string>
+    <string name="xf_set_idle" translatable="false">Boştayken</string>
+    <string name="xf_set_idle_solid" translatable="false">Opak</string>
+    <string name="xf_set_timeout" translatable="false">Menü kapanma süresi</string>
+    <string name="xf_set_seconds" translatable="false">%1$d sn</string>
+    <string name="xf_set_menu_items" translatable="false">Menü öğeleri</string>
+    <string name="xf_set_menu_back_always" translatable="false">Geri her zaman gösterilir</string>
+    <string name="xf_set_item_dashboard" translatable="false">Ana ekran</string>
+    <string name="xf_set_item_youtube" translatable="false">YouTube</string>
+    <string name="xf_set_item_web" translatable="false">Web</string>
+    <string name="xf_set_item_history" translatable="false">Geçmiş</string>
+    <string name="xf_set_item_bookmarks" translatable="false">Yer imleri</string>
+    <string name="xf_set_item_phone" translatable="false">Telefon</string>
+    <string name="xf_set_item_recent" translatable="false">Son uygulamalar</string>
+    <string name="xf_set_item_settings" translatable="false">Ayarlar</string>
+    <string name="xf_set_look" translatable="false">Görünüm</string>
+    <string name="xf_set_look_sum" translatable="false">%1$s · oynatıcı denetimleri %2$s · %3$s</string>
+    <string name="xf_set_colours" translatable="false">Renkler</string>
+    <string name="xf_set_motion" translatable="false">Hareketi azalt</string>
+    <string name="xf_set_motion_sub" translatable="false">Araç ekranında daha az animasyon</string>
+    <string name="xf_set_motion_full" translatable="false">tam hareket</string>
+    <string name="xf_set_motion_reduced" translatable="false">azaltılmış hareket</string>
+    <string name="xf_set_voice" translatable="false">Sesli asistan</string>
+    <string name="xf_set_assistant" translatable="false">Direksiyon tuşu ve 🎙 düğmesi</string>
+    <string name="xf_set_assistant_system" translatable="false">Sistem varsayılanı</string>
+    <string name="xf_set_assistant_off" translatable="false">Kapalı</string>
+    <string name="xf_set_gemini_nav" translatable="false">Gemini ile navigasyon</string>
+    <string name="xf_set_nav_maps" translatable="false">Google Haritalar</string>
+    <string name="xf_set_nav_waze" translatable="false">Waze</string>
+    <string name="xf_set_voice_nav" translatable="false">navigasyon: %1$s</string>
+    <string name="xf_set_calls" translatable="false">Aramalar ve mesajlar</string>
+    <string name="xf_set_weather" translatable="false">Hava durumu</string>
+    <string name="xf_set_helper" translatable="false">Araç sesi ve Waze yardımcısı</string>
+    <string name="xf_set_conn" translatable="false">Araç nasıl bağlanır</string>
+    <string name="xf_set_advanced" translatable="false">Gelişmiş</string>
+    <string name="xf_set_advanced_sub" translatable="false">Dokunma kalibrasyonu, telefon sertifikası</string>
+    <string name="xf_set_help" translatable="false">Yardım ve tanılama</string>
+    <string name="xf_set_help_sub" translatable="false">Uygulama günlüğü, raporlar, teknik denetimler</string>
+    <string name="xf_set_copy_report" translatable="false">Kurulum raporunu kopyala</string>
+    <string name="xf_set_share_report" translatable="false">Yardımcı raporunu paylaş</string>
+    <string name="xf_set_tech_checks" translatable="false">Teknik denetimler</string>
+    <string name="xf_set_about" translatable="false">Hakkında</string>
+    <string name="xf_set_about_sub" translatable="false">Sürüm %1$s · destek</string>
+</resources>

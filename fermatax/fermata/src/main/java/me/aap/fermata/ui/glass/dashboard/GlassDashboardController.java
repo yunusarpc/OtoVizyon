@@ -101,6 +101,8 @@ public class GlassDashboardController implements AutomotiveNavNotificationServic
                 VoiceUiPolicy.showNavBarButton(activity) ? activity::startGlobalVoiceControl : null,
                 () -> activity.showFragmentWhenReady(R.id.settings_fragment, SettingsFragment.OPEN_AUDIO_EFFECTS),
                 () -> activity.showFragment(R.id.settings_fragment));
+        layout.setMediaActions(() -> activity.showFragment(R.id.radio_fragment),
+                activity::showYoutubeMusic, activity::showYoutube);
     }
 
     private void initCards(Context ctx) {
@@ -133,11 +135,11 @@ public class GlassDashboardController implements AutomotiveNavNotificationServic
         mediaView = new GlassMediaPlayerView(ctx);
         mediaController = new GlassMediaPlayerController();
         mediaView.setController(mediaController);
-        mediaView.setOnBrowseMediaClickListener(() -> activity.showFragment(R.id.folders_fragment));
+        mediaView.setOnBrowseMediaClickListener(() -> activity.showFragment(R.id.radio_fragment));
         mediaView.setOnMediaCardClickListener(new GlassMediaPlayerView.OnMediaCardClickListener() {
             @Override
             public void onBrowseMedia() {
-                activity.showFragment(R.id.folders_fragment);
+                activity.showFragment(R.id.radio_fragment);
             }
 
             @Override

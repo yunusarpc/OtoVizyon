@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xf_assistant_unlock">%1$s ile konuşmak için telefonun kilidini açın</string>
+    <string name="xf_assistant_starting">%1$s başlatılıyor…</string>
+    <string name="xf_assistant_listening">%1$s dinliyor…</string>
+    <string name="xf_assistant_speaking">%1$s konuşuyor…</string>
+    <string name="xf_assistant_no_key">Gemini için henüz anahtar yok (Ayarlar, Ses ve uygulamalar)</string>
+    <string name="xf_assistant_bad_key">Gemini anahtarı reddetti</string>
+    <string name="xf_assistant_quota">Gemini anahtarının kotası şimdilik doldu</string>
+    <string name="xf_assistant_no_network">Gemini bağlantısı yok</string>
+    <string name="xf_assistant_no_mic">Gemini için mikrofon yok</string>
+    <string name="xf_assistant_refused">Gemini konuşmayı sonlandırdı</string>
+    <string name="xf_assistant_in_call">Devam eden bir arama var</string>
+    <string name="xf_assistant_failed">%1$s başlatılamadı</string>
+    <string name="xf_assistant_end">Bitir</string>
+    <string name="xf_assistant_cancel">İptal</string>
+    <string name="xf_assistant_off">Sesli asistan kapalı (Ayarlar, Ses ve uygulamalar)</string>
+</resources>
