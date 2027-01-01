@@ -28,7 +28,7 @@ public class GlassDashboardLayout extends FrameLayout {
     public enum Mode { WIDE, SQUARE, PORTRAIT, SPLIT }
 
     private View headerView, speedoCard, navWeatherCard, mediaCard, quickBarView;
-    private Runnable tvAction, voiceAction, settingsAction;
+    private Runnable tvAction, voiceAction, audioAction, settingsAction;
     private boolean split;
     private Mode lastMode;
 
@@ -48,9 +48,10 @@ public class GlassDashboardLayout extends FrameLayout {
         requestLayout();
     }
 
-    public void setActions(Runnable tv, Runnable voice, Runnable settings) {
+    public void setActions(Runnable tv, Runnable voice, Runnable audio, Runnable settings) {
         tvAction = tv;
         voiceAction = voice;
+        audioAction = audio;
         settingsAction = settings;
         lastMode = null;
         requestLayout();
@@ -213,7 +214,7 @@ public class GlassDashboardLayout extends FrameLayout {
             add(content, navWeatherCard, 250, 10);
             add(content, mediaCard, 220, 10);
             add(content, button("▦", R.string.bento_channels, tvAction), 56, 10);
-            add(content, button("≋", R.string.bento_audio_settings, settingsAction), 56, 10);
+            add(content, button("≋", R.string.bento_audio_settings, audioAction), 56, 10);
             add(content, speedoCard, 180, 10);
             if (voiceAction != null) add(content, button("●", R.string.bento_voice, voiceAction), 56, 10);
             add(content, button("⚙", R.string.bento_settings, settingsAction), 56, 10);
@@ -228,7 +229,7 @@ public class GlassDashboardLayout extends FrameLayout {
             add(rail, status(), 40, 8);
             add(rail, railButton("⌖", R.string.glass_nav_header, null), 44, 8);
             add(rail, railButton("▣", R.string.bento_channels, tvAction), 44, 8);
-            add(rail, railButton("♫", R.string.bento_audio_settings, settingsAction), 44, 8);
+            add(rail, railButton("♫", R.string.bento_audio_settings, audioAction), 44, 8);
             add(rail, railButton("⚙", R.string.bento_settings, settingsAction), 44, 8);
             if (voiceAction != null) add(rail, railButton("●", R.string.bento_voice, voiceAction), 48, 8);
             LinearLayout center = column();
@@ -252,7 +253,7 @@ public class GlassDashboardLayout extends FrameLayout {
                 detach(speedoCard);
                 side.addView(speedoCard, new LinearLayout.LayoutParams(-1, 0, 1));
             }
-            add(side, button("≋", R.string.bento_audio_settings, settingsAction), 48, 0);
+            add(side, button("≋", R.string.bento_audio_settings, audioAction), 48, 0);
             add(root, quickBarView, 56, 0);
         }
     }

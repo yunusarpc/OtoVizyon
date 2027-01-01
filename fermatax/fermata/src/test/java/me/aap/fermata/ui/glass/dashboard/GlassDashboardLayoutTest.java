@@ -48,16 +48,18 @@ public class GlassDashboardLayoutTest {
     public void cockpitActionsRemainWiredAfterReflow() {
         Context ctx = RuntimeEnvironment.getApplication();
         GlassDashboardLayout layout = new GlassDashboardLayout(ctx);
-        int[] calls = new int[3];
+        int[] calls = new int[4];
         layout.setViews(null, new View(ctx), new View(ctx), new View(ctx), new View(ctx));
-        layout.setActions(() -> calls[0]++, () -> calls[1]++, () -> calls[2]++);
+        layout.setActions(() -> calls[0]++, () -> calls[1]++, () -> calls[2]++, () -> calls[3]++);
         float density = ctx.getResources().getDisplayMetrics().density;
         measureAndLayout(layout, (int) (400 * density), (int) (800 * density));
         assertTrue(clickByDescription(layout, ctx.getString(me.aap.fermata.R.string.bento_tv_title)));
         assertTrue(clickByDescription(layout, ctx.getString(me.aap.fermata.R.string.bento_voice)));
+        assertTrue(clickByDescription(layout, ctx.getString(me.aap.fermata.R.string.bento_audio_settings)));
         measureAndLayout(layout, (int) (800 * density), (int) (400 * density));
+        assertTrue(clickByDescription(layout, ctx.getString(me.aap.fermata.R.string.bento_audio_settings)));
         assertTrue(clickByDescription(layout, ctx.getString(me.aap.fermata.R.string.bento_settings)));
-        assertArrayEquals(new int[]{1, 1, 1}, calls);
+        assertArrayEquals(new int[]{1, 1, 2, 1}, calls);
     }
 
     private static void measureAndLayout(View view, int width, int height) {

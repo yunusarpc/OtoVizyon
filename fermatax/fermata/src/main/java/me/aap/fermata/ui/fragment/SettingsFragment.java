@@ -47,6 +47,9 @@ import me.aap.fermata.addon.AddonManager;
 import me.aap.fermata.addon.AddonRegistry;
 import me.aap.fermata.addon.FermataAddon;
 import me.aap.fermata.media.lib.MediaLib;
+import me.aap.fermata.media.audio.AudioEffectsDraft;
+import me.aap.fermata.media.audio.AudioEffectsProfileRepository;
+import me.aap.fermata.media.service.MediaSessionCallback;
 import me.aap.fermata.media.pref.MediaLibPrefs;
 import me.aap.fermata.pref.DiagnosticsPreferences;
 import me.aap.fermata.ui.activity.MainActivityDelegate;
@@ -85,7 +88,10 @@ import me.aap.utils.ui.view.NavBarView;
  */
 public class SettingsFragment extends MainActivityFragment
 		implements MainActivityListener, PreferenceStore.Listener {
+	public static final String OPEN_AUDIO_EFFECTS = "audio_effects";
 	private PreferenceViewAdapter adapter;
+	@Nullable private PreferenceSet audioEffectsSet;
+	@Nullable private AudioEffectsDraft audioEffectsDraft;
 	private final List<AddonPrefsBuilder> addonPrefsBuilders = new ArrayList<>();
 	private MainActivityDelegate activityDelegate;
 	private boolean viewActive;
@@ -197,7 +203,10 @@ public class SettingsFragment extends MainActivityFragment
 		XfSetupPage page = xfSetup;
 		PreferenceSet setup = xfSetupSet;
 		PreferenceSet open;
-		if (XfSetupPage.OPEN_CAR_SOUND.equals(target)) {
+		if (OPEN_AUDIO_EFFECTS.equals(target)) {
+			open = audioEffectsSet;
+			if (open == null) UiUtils.showInfo(requireContext(), R.string.audio_effects_unavailable);
+		} else if (XfSetupPage.OPEN_CAR_SOUND.equals(target)) {
 			open = (phoneAppsSet != null) ? phoneAppsSet : setup;
 			if ((open == setup) && (page != null)) page.setGuided(false);
 		} else if (XfSetupPage.OPEN_GUIDED.equals(target) || XfSetupPage.OPEN_CHECK.equals(target)) {
@@ -246,6 +255,9 @@ public class SettingsFragment extends MainActivityFragment
 		addonPrefsBuilders.clear();
 		if (adapter != null) adapter.onDestroy();
 		adapter = null;
+		if (audioEffectsDraft != null) audioEffectsDraft.close();
+		audioEffectsDraft = null;
+		audioEffectsSet = null;
 		if (phoneAppsPrefsBuilder != null) phoneAppsPrefsBuilder.close();
 		phoneAppsPrefsBuilder = null;
 		phoneAppsSet = null;
@@ -427,6 +439,16 @@ public class SettingsFragment extends MainActivityFragment
 		} else {
 			if (xfSetupOffered(a)) addXfSetup(a, set, ctx, false, false);
 			addXfCarSettings(a, set, ctx, sync);
+		}
+		MediaSessionCallback callback = a.getMediaSessionCallback();
+		if (callback != null) {
+			AudioEffectsProfileRepository profiles = new AudioEffectsProfileRepository(
+					FermataApplication.get().getPreferenceStore());
+			audioEffectsDraft = new AudioEffectsDraft(profiles);
+			AudioEffectsDraft draft = audioEffectsDraft;
+			audioEffectsSet = set.subSet(o -> o.title = R.string.audio_equalizer);
+			audioEffectsSet.addView(o -> o.view = () ->
+					new me.aap.fermata.ui.view.AudioEffectsScreenView(ctx, draft, callback));
 		}
 
 		// The phone's lists are chosen in the row or in a bottom sheet (ListChoice); the car screen keeps its menus
