@@ -126,6 +126,7 @@
     <string name="speed">Hız</string>
     <string name="audio_effects">Ses efekti</string>
     <string name="audio_equalizer">Ses ve ekolayzır</string>
+    <string name="audio_effects_unavailable">Ses oynatıcı henüz hazır değil.</string>
     <string name="preamp">Ön yükseltici</string>
     <string name="equalizer">Ekolayzer</string>
     <string name="equalizer_apply_next_session">Ekolayzır değişiklikleri kaydedildi. Bir sonraki oynatma oturumunda uygulanacak.</string>

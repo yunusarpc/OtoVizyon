@@ -315,7 +315,8 @@
 
     <string name="speed">Speed</string>
     <string name="audio_effects">Audio effects</string>
-    <string name="audio_equalizer">Audio &amp; Equalizer</string>
+    <string name="audio_equalizer">Ses ve ekolayzır</string>
+    <string name="audio_effects_unavailable">Ses oynatıcı henüz hazır değil.</string>
     <string name="preamp">Preamp</string>
     <string name="equalizer">Equalizer</string>
 	<string name="equalizer_apply_next_session">EQ changes saved. They will apply to the next playback session.</string>

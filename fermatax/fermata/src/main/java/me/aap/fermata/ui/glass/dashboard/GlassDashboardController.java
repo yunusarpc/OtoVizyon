@@ -43,6 +43,7 @@ import me.aap.fermata.ui.glass.theme.GlassThemeColors;
 import me.aap.fermata.ui.glass.weather.GlassOpenMeteoClient;
 import me.aap.fermata.ui.glass.weather.WeatherLocationPolicy;
 import me.aap.fermata.ui.voice.VoiceUiPolicy;
+import me.aap.fermata.ui.fragment.SettingsFragment;
 
 /**
  * Orchestrator connecting the Glass Dashboard components with Android Auto and Fermata services.
@@ -98,6 +99,7 @@ public class GlassDashboardController implements AutomotiveNavNotificationServic
     public void updateActions() {
         layout.setActions(() -> activity.showFragmentWhenReady(R.id.tv_fragment),
                 VoiceUiPolicy.showNavBarButton(activity) ? activity::startGlobalVoiceControl : null,
+                () -> activity.showFragmentWhenReady(R.id.settings_fragment, SettingsFragment.OPEN_AUDIO_EFFECTS),
                 () -> activity.showFragment(R.id.settings_fragment));
     }
 
