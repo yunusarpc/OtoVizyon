@@ -152,7 +152,7 @@ public class GlassQuickBarView extends LinearLayout {
                 tvLabel.setGravity(Gravity.CENTER);
                 slotLayout.addView(tvLabel);
 
-                String addDesc = addText + " (Slot " + (i + 1) + ")";
+                String addDesc = context.getString(R.string.glass_quickbar_slot_format, i + 1, addText);
                 slotLayout.setContentDescription(addDesc);
 
                 slotLayout.setOnClickListener(v -> {
@@ -187,7 +187,8 @@ public class GlassQuickBarView extends LinearLayout {
                 tvLabel.setMaxLines(1);
                 slotLayout.addView(tvLabel);
 
-                slotLayout.setContentDescription(shortcut.getTitle() + " (Slot " + (i + 1) + ")");
+                slotLayout.setContentDescription(context.getString(R.string.glass_quickbar_slot_format,
+                        i + 1, shortcut.getTitle()));
 
                 slotLayout.setOnClickListener(v -> {
                     if (listener != null) {

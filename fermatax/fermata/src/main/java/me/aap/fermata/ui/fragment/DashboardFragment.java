@@ -93,7 +93,9 @@ public class DashboardFragment extends MainActivityFragment
 	}
 
 	public static String getGlassDateTitle() {
-		return new java.text.SimpleDateFormat("EEEE, MMM d", java.util.Locale.getDefault()).format(new java.util.Date());
+		java.util.Locale locale = java.util.Locale.getDefault();
+		if ("en".equals(locale.getLanguage())) locale = java.util.Locale.forLanguageTag("tr-TR");
+		return new java.text.SimpleDateFormat("d MMMM EEEE", locale).format(new java.util.Date());
 	}
 
 	@Override
@@ -242,6 +244,9 @@ public class DashboardFragment extends MainActivityFragment
 			}
 			if (prefs.contains(MainActivityPrefs.GLASS_SPEED_UNIT) && glassDashboardController != null) {
 				glassDashboardController.onUnitsChanged();
+			}
+			if (prefs.contains(MainActivityPrefs.VOICE_CONTROl_ENABLED) && glassDashboardController != null) {
+				glassDashboardController.updateActions();
 			}
 			if (prefs.contains(MainActivityPrefs.PREF_GLASS_QUICK_SHORTCUTS)) {
 				if (glassLayout.getQuickBarView() instanceof me.aap.fermata.ui.glass.quickbar.GlassQuickBarView qb) {

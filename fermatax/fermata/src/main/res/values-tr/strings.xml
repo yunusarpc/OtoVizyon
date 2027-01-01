@@ -488,4 +488,11 @@
     <string name="speed_scope_hint">İşaretli değilse: bu hız tüm videolarda kullanılır</string>
     <string name="speed_reset">Hızı sıfırla</string>
     <string name="speed_reset_hint">Tüm videolar için normal hız (1x)</string>
+    <string name="bento_status">Saat</string>
+    <string name="bento_tv_title">TV ve kanallar</string>
+    <string name="bento_tv_subtitle">Canlı yayınları ve kanalları aç</string>
+    <string name="bento_channels">Kanallar</string>
+    <string name="bento_voice">Sesli asistan</string>
+    <string name="bento_settings">Ayarlar</string>
+    <string name="bento_audio_settings">Ses ve ekolayzır ayarları</string>
 </resources>

@@ -39,6 +39,13 @@ import me.aap.fermata.ui.glass.weather.RoadHazardPolicy;
  */
 public class GlassNavWeatherView extends FrameLayout {
 
+    private static android.graphics.drawable.Drawable createCockpitBackground(Context context, boolean night) {
+        android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
+        d.setColor(night ? 0xFF174B39 : 0xFFD8EDE0);
+        d.setCornerRadius(GlassDimensions.dpToPx(context, 22));
+        return d;
+    }
+
     private boolean isNight;
     private GlassThemeColors colors;
 
@@ -96,7 +103,7 @@ public class GlassNavWeatherView extends FrameLayout {
     }
 
     private void initView(Context context) {
-        setBackground(GlassDrawables.createGlassCardDrawable(context, GlassDimensions.CARD_RADIUS_DP, isNight));
+        setBackground(createCockpitBackground(context, isNight));
         int padH = GlassDimensions.dpToPx(context, 12);
         int padV = GlassDimensions.dpToPx(context, 10);
         setPadding(padH, padV, padH, padV);
@@ -584,7 +591,7 @@ public class GlassNavWeatherView extends FrameLayout {
         this.isNight = GlassThemeColors.isNight(context);
         this.colors = GlassThemeColors.get(context, isNight);
 
-        setBackground(GlassDrawables.createGlassCardDrawable(context, GlassDimensions.CARD_RADIUS_DP, isNight));
+        setBackground(createCockpitBackground(context, isNight));
 
         if (tvNavHeader != null) {
             tvNavHeader.setTextColor(colors.getTextSecondary());
