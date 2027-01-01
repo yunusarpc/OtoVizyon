@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.GradientDrawable;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CompoundButton;
@@ -40,7 +41,8 @@ public class GlassSettingsDecorator {
             int w = r - l;
             int h = b - t;
             if (w > 0 && h > 0) {
-                v.setBackground(GlassDrawables.createBackgroundGradient(w, h, isNight));
+                if (v instanceof RecyclerView rv && isRoot(rv)) v.setBackgroundColor(0xFF0D0E11);
+                else v.setBackground(GlassDrawables.createBackgroundGradient(w, h, isNight));
             }
         }
 
@@ -57,7 +59,9 @@ public class GlassSettingsDecorator {
         Context ctx = recyclerView.getContext();
         int rw = recyclerView.getWidth();
         int rh = recyclerView.getHeight();
-        if (rw > 0 && rh > 0) {
+        if (isRoot(recyclerView)) {
+            recyclerView.setBackgroundColor(0xFF0D0E11);
+        } else if (rw > 0 && rh > 0) {
             recyclerView.setBackground(GlassDrawables.createBackgroundGradient(rw, rh, isNight));
         } else {
             recyclerView.setBackgroundColor(isNight ? 0xFF0B0D12 : 0xFFF8FAFC);
@@ -160,6 +164,11 @@ public class GlassSettingsDecorator {
     private static void decorateRow(@NonNull View view,
             @androidx.annotation.Nullable me.aap.utils.pref.PreferenceViewAdapter adapter, int pos,
             boolean isNight) {
+        if (adapter != null && adapter.getPreferenceSet().getParent() == null) {
+            if (isSectionHeader(view)) decorateSectionHeader(view, true);
+            else decorateBentoRow(view, pos);
+            return;
+        }
         boolean xf = me.aap.fermata.xf.XfConfig.YOUTUBE_ONLY;
         if (isSectionHeader(view)) {
             decorateSectionHeader(view, isNight);
@@ -195,6 +204,42 @@ public class GlassSettingsDecorator {
         styleViewTree(view, gc, isNight);
         // xFermaTube: grupių kortelės, ikonos kvadratėliuose (dizainas „A“)
         if (xf) XfSettingsStyle.decorateRow(view, adapter, pos, isNight);
+    }
+
+    private static boolean isRoot(RecyclerView recyclerView) {
+        return recyclerView.getAdapter() instanceof me.aap.utils.pref.PreferenceViewAdapter adapter
+                && adapter.getPreferenceSet().getParent() == null;
+    }
+
+    private static void decorateBentoRow(View view, int position) {
+        if (!(view instanceof me.aap.utils.pref.PreferenceView pref) ||
+                pref.getOpts() instanceof me.aap.utils.pref.PreferenceView.ViewOpts) return;
+        Context context = view.getContext();
+        int[] fills = {0xFF30221C, 0xFF1B292E, 0xFF252031, 0xFF1B2C25,
+                0xFF302026, 0xFF2E291B, 0xFF30291A, 0xFF1D2631};
+        int[] borders = {0xFF84614A, 0xFF456C7B, 0xFF64577F, 0xFF477866,
+                0xFF80616D, 0xFF806F48, 0xFF806F48, 0xFF4F6681};
+        int index = Math.floorMod(position - 3, fills.length);
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(fills[index]);
+        background.setCornerRadius(GlassDimensions.dpToPx(context, 20));
+        background.setStroke(GlassDimensions.dpToPx(context, 1), borders[index]);
+        view.setBackground(background);
+        view.setMinimumHeight(GlassDimensions.dpToPx(context, 100));
+        int padding = GlassDimensions.dpToPx(context, 14);
+        view.setPadding(padding, padding, padding, padding);
+        if (view.getLayoutParams() instanceof ViewGroup.MarginLayoutParams margins) {
+            int margin = GlassDimensions.dpToPx(context, 4);
+            margins.setMargins(margin, margin, margin, margin);
+            view.setLayoutParams(margins);
+        }
+        TextView title = view.findViewById(me.aap.utils.R.id.pref_title);
+        TextView subtitle = view.findViewById(me.aap.utils.R.id.pref_subtitle);
+        if (title != null) {
+            title.setTextColor(0xFFF3F4F6);
+            title.setTypeface(Typeface.DEFAULT_BOLD);
+        }
+        if (subtitle != null) subtitle.setTextColor(0xFFBEBCC0);
     }
 
     private static void styleViewTree(View view, GlassThemeColors gc, boolean isNight) {

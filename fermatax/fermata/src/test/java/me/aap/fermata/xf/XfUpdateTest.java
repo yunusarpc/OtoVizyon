@@ -7,6 +7,12 @@ import org.junit.Test;
 
 public class XfUpdateTest {
 	@Test
+	public void updateChecksAreDisabled() {
+		XfUpdate.checkAtStartup(null);
+		XfUpdate.checkNow(null);
+	}
+
+	@Test
 	public void comparesReleaseNames() {
 		assertTrue(XfUpdate.compare("v1.0.4", "1.0.3") > 0);
 		assertTrue(XfUpdate.compare("v1.0.3", "1.0.3-beta.4") > 0);

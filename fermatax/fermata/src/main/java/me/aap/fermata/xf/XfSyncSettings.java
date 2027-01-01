@@ -27,4 +27,12 @@ public interface XfSyncSettings {
 
 	/** The rest of YouTube's page settings: dark pages, fullscreen, ads, SponsorBlock. */
 	void xfContributePageSettings(Context ctx, PreferenceSet set);
+
+	default boolean xfHasAdBlock() { return false; }
+
+	default boolean xfAdBlockEnabled() { return false; }
+
+	default void xfSetAdBlockEnabled(boolean enabled) {
+		throw new UnsupportedOperationException();
+	}
 }

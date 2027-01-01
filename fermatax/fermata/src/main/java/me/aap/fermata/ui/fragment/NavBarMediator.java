@@ -4,7 +4,6 @@ import static android.view.View.FOCUS_LEFT;
 import static android.view.View.FOCUS_RIGHT;
 import static me.aap.fermata.BuildConfig.VERSION_CODE;
 import static me.aap.fermata.BuildConfig.VERSION_NAME;
-import static me.aap.utils.ui.UiUtils.showInfo;
 import static me.aap.utils.ui.activity.ActivityListener.FRAGMENT_CONTENT_CHANGED;
 import static me.aap.utils.ui.view.NavBarItem.create;
 
@@ -19,7 +18,6 @@ import androidx.core.text.HtmlCompat;
 import java.util.ArrayList;
 import java.util.List;
 
-import me.aap.fermata.BuildConfig;
 import me.aap.fermata.FermataApplication;
 import me.aap.fermata.R;
 import me.aap.fermata.addon.AddonInfo;
@@ -30,7 +28,6 @@ import me.aap.fermata.ui.view.FermataNavBarView;
 import me.aap.fermata.ui.view.MediaItemListView;
 import me.aap.fermata.ui.view.NavBarController;
 import me.aap.fermata.ui.voice.VoiceUiPolicy;
-import me.aap.fermata.util.Utils;
 import me.aap.utils.function.Supplier;
 import me.aap.utils.log.Log;
 import me.aap.utils.pref.PreferenceStore;
@@ -52,7 +49,6 @@ import me.aap.utils.ui.view.ScalableTextView;
  */
 public class NavBarMediator extends PrefNavBarMediator
 		implements AddonManager.Listener, OverlayMenu.SelectionHandler {
-	private static final String DONATE_URL = "https://ko-fi.com/namele55/";
 
 	@Override
 	protected List<NavBarItem> getItems(NavBarView nb) {
@@ -221,7 +217,6 @@ public class NavBarMediator extends PrefNavBarMediator
 			b.addItem(R.id.nav_about, R.drawable.about, R.string.about);
 			b.addItem(R.id.nav_exit, R.drawable.exit, R.string.exit);
 
-			if (BuildConfig.AUTO) b.addItem(R.id.nav_donate, R.drawable.coffee, R.string.donate);
 		});
 	}
 
@@ -287,17 +282,6 @@ public class NavBarMediator extends PrefNavBarMediator
 			a.finish();
 			return true;
 		}
-		MainActivityDelegate a;
-		if (BuildConfig.AUTO && (item.getItemId() == R.id.nav_donate)) {
-			Context ctx = item.getContext();
-			a = MainActivityDelegate.get(ctx);
-			a.createDialogBuilder().setTitle(R.drawable.coffee, R.string.donate)
-					.setMessage(R.string.donate_text).setNegativeButton(android.R.string.cancel, null)
-					.setPositiveButton(android.R.string.ok, (d, i) -> openUrl(ctx, DONATE_URL)).show();
-
-			return true;
-		}
-
 		return false;
 	}
 
@@ -315,7 +299,4 @@ public class NavBarMediator extends PrefNavBarMediator
 		}
 	}
 
-	private static void openUrl(Context ctx, String url) {
-		if (!Utils.openUrl(ctx, url)) showInfo(ctx, R.string.use_phone_for_donation);
-	}
 }

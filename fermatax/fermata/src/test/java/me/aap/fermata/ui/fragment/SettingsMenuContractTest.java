@@ -135,9 +135,10 @@ public class SettingsMenuContractTest {
 		String[] titles = {"xf_set_sync", "xf_set_measure", "xf_set_account", "xf_set_quality", "xf_set_yt_page",
 				"xf_set_dash", "xf_set_rail", "xf_set_look", "xf_set_voice", "xf_set_calls", "xf_set_weather",
 				"xf_set_helper", "xf_car_mode_use_aa", "xf_car_mode_use_proj", "xf_setup_wireless_title",
-				"xf_car_mode_aa_app", "xf_set_advanced", "xf_touch_cal", "xf_fix_title", "xf_updates", "xf_update_check",
-				"xf_update_check_now", "xf_set_help", "xf_set_about"};
+				"xf_car_mode_aa_app", "xf_set_advanced", "xf_touch_cal", "xf_fix_title",
+				"xf_set_help", "xf_set_about"};
 		for (String t : titles) assertEquals(t, 1, count(phone, "o.title = R.string." + t + ";"));
+		assertFalse(phone.contains("o.title = R.string.xf_updates;"));
 		String[] calls = {"addDelayPage(a, p, sync, carScreen);", "addAccountPage(a, p)", "addYoutubeAddonPage(s);",
 				"sync.xfContributeQualitySettings(ctx, p);", "sync.xfContributePageSettings(ctx, p)",
 				"addDashPage(a, p, store)", "addRailPage(ctx, p, store)", "InterfacePrefsBuilder.addXfLook(a, p, store)",

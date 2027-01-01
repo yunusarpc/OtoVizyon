@@ -437,6 +437,23 @@ public class YoutubeAddon extends WebBrowserAddon
 		YoutubeSponsorBlock.contributeSettings(getPreferenceStore(), set, visibility);
 	}
 
+	@Override
+	public boolean xfHasAdBlock() {
+		return AUTO;
+	}
+
+	@Override
+	public boolean xfAdBlockEnabled() {
+		return AUTO && getPreferenceStore().getBooleanPref(YT_SKIP_ADD);
+	}
+
+	@Override
+	public void xfSetAdBlockEnabled(boolean enabled) {
+		if (!AUTO) throw new UnsupportedOperationException();
+		xfRegisterListeners();
+		getPreferenceStore().applyBooleanPref(YT_SKIP_ADD, enabled);
+	}
+
 	private void xfRegisterListeners() {
 		getPreferenceStore().addBroadcastListener(this);
 		MainActivityPrefs.get().addBroadcastListener(this);

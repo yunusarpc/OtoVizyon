@@ -18,14 +18,6 @@ public class GlassPhoneControllersTest {
 	}
 
 	@Test
-	public void testPhoneSupportBannerControllerSupportsGlassTheme() throws Exception {
-		String source = source("fermata/src/main/java/me/aap/fermata/ui/view/PhoneSupportBannerController.java");
-		assertTrue(source.contains("isGlassTheme"));
-		assertTrue(source.contains("createGlassPillDrawable"));
-		assertTrue(source.contains("public void refreshAppearance()"));
-	}
-
-	@Test
 	public void testPhoneBottomMenuControllerSupportsGlassThemeCyan() throws Exception {
 		String source = source("fermata/src/main/java/me/aap/fermata/ui/view/PhoneBottomMenuController.java");
 		assertTrue(source.contains("isGlassTheme"));

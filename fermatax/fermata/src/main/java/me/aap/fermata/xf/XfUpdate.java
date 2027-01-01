@@ -29,7 +29,6 @@ import java.util.Locale;
 
 import me.aap.fermata.R;
 import me.aap.fermata.ui.activity.MainActivityDelegate;
-import me.aap.fermata.ui.activity.MainActivityPrefs;
 import me.aap.utils.log.Log;
 
 /**
@@ -68,21 +67,12 @@ public final class XfUpdate {
 
 	/** Called when the app is opened on the phone. Checks in the background; shows an offer if needed. */
 	public static void checkAtStartup(MainActivityDelegate a) {
-		if (!XfConfig.YOUTUBE_ONLY || a.isCarActivity() || running) return;
-		Context ctx = a.getContext().getApplicationContext();
-		dropOldFile(ctx);
-		if (!a.getPrefs().getBooleanPref(MainActivityPrefs.XF_UPDATE_CHECK)) return;
-		SharedPreferences sp = prefs(ctx);
-		long now = System.currentTimeMillis();
-		long last = sp.getLong(LAST_CHECK, 0);
-		if ((last != 0) && (now - last >= 0) && (now - last < INTERVAL_MS)) return;
-		run(a, false);
+		return;
 	}
 
 	/** Settings → Check for updates: ignores the daily limit and "Skip this version". */
 	public static void checkNow(MainActivityDelegate a) {
-		if (running) return;
-		run(a, true);
+		return;
 	}
 
 	private static void run(MainActivityDelegate a, boolean manual) {

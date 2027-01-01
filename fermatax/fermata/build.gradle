@@ -1,4 +1,4 @@
-def defaultApplicationId = 'me.app.fermataX'
+def defaultApplicationId = 'com.otovizyon.app'
 def configuredApplicationId = (rootProject.findProperty('APP_ID') ?: defaultApplicationId).toString()
 def configuredAutoIdSuffix = (rootProject.findProperty('APP_ID_SFX') ?: '').toString()
 def expectedAutoReleaseApplicationId = configuredApplicationId + '.auto' + configuredAutoIdSuffix

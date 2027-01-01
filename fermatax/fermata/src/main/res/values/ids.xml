@@ -27,7 +27,6 @@
 
     <item name="dashboard_fragment" type="id" />
     <item name="phone_bottom_menu" type="id" />
-    <item name="phone_support_banner" type="id" />
     <item name="phone_support_icon" type="id" />
     <item name="phone_support_text" type="id" />
     <item name="phone_support_close" type="id" />
@@ -66,7 +65,6 @@
 
 
     <item name="nav_got_to_current" type="id" />
-    <item name="nav_donate" type="id" />
     <item name="nav_about" type="id" />
     <item name="nav_exit" type="id" />
 	<item name="nav_voice" type="id" />
