@@ -154,7 +154,6 @@ public class MainActivity extends SplitCompatActivityBase
 	protected void onResume() {
 		super.onResume();
 		activeInstance = this;
-		getActivityDelegate().onSuccess(MainActivityDelegate::onPhoneResume);
 	}
 
 	@Override

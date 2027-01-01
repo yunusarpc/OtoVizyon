@@ -272,9 +272,6 @@
     <string name="password">Şifre</string>
     <string name="private_key">Özel anahtar</string>
     <string name="private_key_pass">Özel anahtar şifresi</string>
-    <string name="donate">Geliştiriciyi destekle</string>
-    <string name="donate_text">xFermaTube projesini Ko-fi ile destekleyin.</string>
-    <string name="use_phone_for_donation">xFermaTube projesini desteklemek için telefonunuzda Ko-fi açın.</string>
     <string name="timer">Zamanlayıcı</string>
     <string name="hours">Saat</string>
     <string name="minutes">Dakika</string>
@@ -364,9 +361,6 @@
     <string name="car_finder_close">Kapat</string>
     <string name="about_support">Hakkında ve Destek</string>
     <string name="app_version">Sürüm</string>
-    <string name="support_kofi_title">Bana bir kahve ısmarla ☕</string>
-    <string name="support_kofi_sub">Geliştirmeyi ko-fi.com/namele55 adresinden destekleyin</string>
-    <string name="support_banner_text">xFermaTube\'ten memnun musunuz? Bir kahveyle destekleyin ☕</string>
     <string name="initial_setup_permissions_title">İzinler</string>
     <string name="initial_setup_privacy">Gizlilik: FermataX kişisel verilerinizi toplamaz veya geliştiriciye göndermez. Bazı özellikler (hava durumu, haritalar, eklentiler, ses, konum) doğrudan üçüncü taraf hizmetlerine bağlanır. Google Play Services bulunan telefonlarda Google, cihazın Google Konum Doğruluğu ayarlarına göre konumu işleyebilir. FermataX kendi sunucularına konum göndermez.</string>
     <string name="initial_setup_required">Temel özellikler için gerekli</string>
@@ -489,11 +483,18 @@
     <string name="speed_scope_hint">İşaretli değilse: bu hız tüm videolarda kullanılır</string>
     <string name="speed_reset">Hızı sıfırla</string>
     <string name="speed_reset_hint">Tüm videolar için normal hız (1x)</string>
+    <string name="bento_quick_settings">Hızlı geçişler</string>
+    <string name="bento_more_settings">Diğer her şey</string>
+    <string name="bento_quick_night">Gece görünümü</string>
+    <string name="bento_quick_brightness">Ekran parlaklığı</string>
+    <string name="bento_quick_voice">Sesli kontrol</string>
+    <string name="bento_quick_adblock">YouTube Reklam Engelleyici</string>
     <string name="bento_status">Saat</string>
     <string name="bento_tv_title">TV &amp; Video</string>
     <string name="bento_tv_subtitle">Canlı yayınları ve kanalları aç</string>
     <string name="bento_channels">Hızlı Kanallar</string>
     <string name="bento_voice">Sesli asistan</string>
     <string name="bento_settings">Ayarlar</string>
+    <string name="bento_cockpit_settings_hint">Kokpit. Ayarlar için uzun basın.</string>
     <string name="bento_audio_settings">Ses ve ekolayzır ayarları</string>
 </resources>

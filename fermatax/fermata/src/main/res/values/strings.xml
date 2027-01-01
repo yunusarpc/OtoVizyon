@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name_mobile_release" translatable="false">xFermaTube</string>
-    <string name="app_name_auto_release" translatable="false">xFermaTube</string>
-    <string name="app_name_mobile_debug" translatable="false">xFermaTube</string>
-    <string name="app_name_auto_debug" translatable="false">xFermaTube</string>
+    <string name="app_name_mobile_release" translatable="false">OtoVizyon</string>
+    <string name="bento_quick_settings">Quick settings</string>
+    <string name="bento_more_settings">Everything else</string>
+    <string name="bento_quick_night">Night appearance</string>
+    <string name="bento_quick_brightness">Adjust brightness</string>
+    <string name="bento_quick_voice">Voice control</string>
+    <string name="bento_quick_adblock">YouTube ad blocker</string>
+    <string name="app_name_auto_release" translatable="false">OtoVizyon</string>
+    <string name="app_name_mobile_debug" translatable="false">OtoVizyon</string>
+    <string name="app_name_auto_debug" translatable="false">OtoVizyon</string>
     <string name="media_service_name_mobile_release" translatable="false">@string/app_name_mobile_release</string>
-    <string name="media_service_name_auto_release" translatable="false">xF Audio</string>
+    <string name="media_service_name_auto_release" translatable="false">OtoVizyon</string>
     <string name="media_service_name_mobile_debug" translatable="false">@string/app_name_mobile_debug</string>
-    <string name="media_service_name_auto_debug" translatable="false">xF Audio</string>
+    <string name="media_service_name_auto_debug" translatable="false">OtoVizyon</string>
     <string name="xf_back" translatable="false">Back</string>
     <string name="xf_tool_chapters" translatable="false">Chapters</string>
     <string name="xf_tool_cc" translatable="false">CC</string>
@@ -159,7 +165,7 @@
     <string name="xf_fix_try_again" translatable="false">Try again</string>
     <string name="xf_fix_ok" translatable="false">Nothing to fix: the app is recorded as installed from Google Play Store by the phone\'s installer.</string>
     <string name="xf_fix_no_settings" translatable="false">This settings page cannot be opened here. Open it from the phone\'s Settings.</string>
-    <string name="xf_fix_notif_title" translatable="false">xFermaTube: fix install source</string>
+    <string name="xf_fix_notif_title" translatable="false">OtoVizyon: fix install source</string>
     <string name="xf_fix_notif_prompt" translatable="false">Type the 6‑digit pairing code here.</string>
     <string name="xf_fix_notif_hint" translatable="false">Pairing code</string>
     <string name="xf_fix_notif_installing" translatable="false">Paired. Tap Update in the installer window.</string>
@@ -490,9 +496,6 @@
     <string name="private_key">Private key</string>
     <string name="private_key_pass">Private key password</string>
 
-	<string name="donate">Support developer</string>
-    <string name="donate_text">Support xFermaTube on Ko-fi.</string>
-    <string name="use_phone_for_donation">Open Ko-fi on your phone to support xFermaTube.</string>
 
     <string name="timer">Timer</string>
     <string name="hours">Hours</string>
@@ -592,9 +595,6 @@
     <!-- About & Support -->
     <string name="about_support">About &amp; Support</string>
     <string name="app_version">Version</string>
-    <string name="support_kofi_title">Buy Me a Coffee ☕</string>
-    <string name="support_kofi_sub">Support development at ko-fi.com/namele55</string>
-    <string name="support_banner_text">Enjoying xFermaTube? Support with a coffee ☕</string>
 
     <!-- Initial Setup Permissions -->
     <string name="initial_setup_permissions_title">Permissions</string>
@@ -741,6 +741,7 @@
     <string name="bento_channels">Kanallar</string>
     <string name="bento_voice">Sesli asistan</string>
     <string name="bento_settings">Ayarlar</string>
+    <string name="bento_cockpit_settings_hint">Cockpit. Long press for settings.</string>
     <string name="bento_audio_settings">Ses ve ekolayzır ayarları</string>
 
     <!-- Media hub: Turkish for every locale, like the stations it lists. -->

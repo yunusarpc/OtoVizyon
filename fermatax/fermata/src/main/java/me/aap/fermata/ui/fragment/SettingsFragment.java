@@ -7,6 +7,7 @@ import static me.aap.utils.ui.UiUtils.ID_NULL;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.Typeface;
@@ -20,6 +21,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.widget.ImageView;
+import android.widget.GridLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -28,7 +30,8 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
-import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.appcompat.widget.SwitchCompat;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
@@ -58,7 +61,6 @@ import me.aap.fermata.ui.activity.MainActivityListener;
 import me.aap.fermata.ui.activity.MainActivityPrefs;
 import me.aap.fermata.ui.carapps.CarAppsFeature;
 import me.aap.fermata.ui.glass.theme.GlassThemeColors;
-import me.aap.fermata.util.Utils;
 import me.aap.fermata.xf.XfCarPrefKeys;
 import me.aap.fermata.xf.XfCarPrefsStore;
 import me.aap.fermata.xf.XfConfig;
@@ -167,8 +169,16 @@ public class SettingsFragment extends MainActivityFragment
 			a.getPrefs().addBroadcastListener(this);
 
 			RecyclerView listView = view.findViewById(me.aap.utils.R.id.prefs_list_view);
-			listView.setHasFixedSize(true);
-			listView.setLayoutManager(new LinearLayoutManager(getContext()));
+			listView.setHasFixedSize(false);
+			GridLayoutManager grid = new GridLayoutManager(getContext(), 2);
+			grid.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
+				@Override
+				public int getSpanSize(int position) {
+					return adapter.getPreferenceSet().getParent() != null ||
+							adapter.xfOptsAt(position) instanceof me.aap.utils.pref.PreferenceView.ViewOpts ? 2 : 1;
+				}
+			});
+			listView.setLayoutManager(grid);
 			listView.setAdapter(adapter);
 
 			if (a.getPrefs().isGlassTheme(a.isCarActivity())) {
@@ -435,6 +445,9 @@ public class SettingsFragment extends MainActivityFragment
 		FermataAddon yt = FermataApplication.get().getAddonManager().getAddon(XfConfig.YOUTUBE_ADDON_CLASS);
 		XfSyncSettings sync = (yt instanceof XfSyncSettings s) ? s : null;
 
+		set.addView(o -> o.view = () -> createQuickSettings(a, sync));
+		set.addView(o -> o.view = () -> settingsHeading(ctx, R.string.bento_more_settings));
+
 		if (phone) {
 			addXfPhoneSettings(a, set, ctx, sync);
 		} else {
@@ -491,6 +504,84 @@ public class SettingsFragment extends MainActivityFragment
 			}
 		}
 		return new XfAdapter();
+	}
+
+	private View createQuickSettings(MainActivityDelegate a, @Nullable XfSyncSettings sync) {
+		Context ctx = a.getContext();
+		LinearLayout column = new LinearLayout(ctx);
+		column.setOrientation(LinearLayout.VERTICAL);
+		column.addView(settingsHeading(ctx, R.string.bento_quick_settings));
+		GridLayout grid = new GridLayout(ctx);
+		grid.setColumnCount(2);
+		column.addView(grid, new LinearLayout.LayoutParams(-1, -2));
+		MainActivityPrefs prefs = a.getPrefs();
+		addQuickSwitch(grid, R.string.bento_quick_night, prefs.isGlassNightMode(),
+				value -> prefs.setGlassAppearancePref(value ? MainActivityPrefs.GLASS_APPEARANCE_NIGHT :
+						MainActivityPrefs.GLASS_APPEARANCE_DAY));
+		addQuickSwitch(grid, R.string.bento_quick_brightness,
+				prefs.getBooleanPref(MainActivityPrefs.CHANGE_BRIGHTNESS),
+				value -> prefs.applyBooleanPref(MainActivityPrefs.CHANGE_BRIGHTNESS, value));
+		addQuickSwitch(grid, R.string.bento_quick_voice,
+				prefs.getBooleanPref(MainActivityPrefs.VOICE_CONTROl_ENABLED),
+				value -> prefs.applyBooleanPref(MainActivityPrefs.VOICE_CONTROl_ENABLED, value));
+		if (sync != null && sync.xfHasAdBlock())
+			addQuickSwitch(grid, R.string.bento_quick_adblock, sync.xfAdBlockEnabled(),
+					sync::xfSetAdBlockEnabled);
+		return column;
+	}
+
+	private TextView settingsHeading(Context ctx, int title) {
+		TextView heading = new TextView(ctx);
+		heading.setText(title);
+		heading.setTextColor(0xFFF3F4F6);
+		heading.setTextSize(20);
+		heading.setTypeface(Typeface.DEFAULT_BOLD);
+		heading.setPadding(px(ctx, 8), px(ctx, 18), px(ctx, 8), px(ctx, 12));
+		return heading;
+	}
+
+	private void addQuickSwitch(GridLayout grid, int label, boolean checked,
+			java.util.function.Consumer<Boolean> action) {
+		Context ctx = grid.getContext();
+		int position = grid.getChildCount();
+		LinearLayout card = new LinearLayout(ctx);
+		card.setGravity(Gravity.CENTER_VERTICAL);
+		card.setPadding(px(ctx, 12), 0, px(ctx, 8), 0);
+		TextView text = new TextView(ctx);
+		text.setText(label);
+		text.setTextColor(0xFFF3F4F6);
+		text.setTextSize(14);
+		card.addView(text, new LinearLayout.LayoutParams(0, -2, 1));
+		SwitchCompat toggle = new SwitchCompat(ctx);
+		toggle.setContentDescription(ctx.getString(label));
+		toggle.setThumbTintList(new ColorStateList(
+				new int[][]{new int[]{android.R.attr.state_checked}, new int[]{}},
+				new int[]{0xFF0D0E11, 0xFFD3CED2}));
+		toggle.setTrackTintList(new ColorStateList(
+				new int[][]{new int[]{android.R.attr.state_checked}, new int[]{}},
+				new int[]{0xFFE2A16F, 0xFF49464A}));
+		card.addView(toggle);
+		toggle.setChecked(checked);
+		card.setBackground(quickSwitchBackground(ctx, checked));
+		toggle.setOnCheckedChangeListener((button, value) -> {
+			card.setBackground(quickSwitchBackground(ctx, value));
+			action.accept(value);
+		});
+		card.setOnClickListener(v -> toggle.setChecked(!toggle.isChecked()));
+		GridLayout.LayoutParams lp = new GridLayout.LayoutParams(
+				GridLayout.spec(position / 2), GridLayout.spec(position % 2, 1f));
+		lp.width = 0;
+		lp.height = px(ctx, 72);
+		lp.setMargins(px(ctx, 4), px(ctx, 4), px(ctx, 4), px(ctx, 4));
+		grid.addView(card, lp);
+	}
+
+	private GradientDrawable quickSwitchBackground(Context ctx, boolean checked) {
+		GradientDrawable background = new GradientDrawable();
+		background.setColor(checked ? 0xFF413026 : 0xFF191617);
+		background.setCornerRadius(px(ctx, 36));
+		if (checked) background.setStroke(px(ctx, 1), 0xFFE2A16F);
+		return background;
 	}
 
 	private static boolean xfSetupOffered(MainActivityDelegate a) {
@@ -690,26 +781,6 @@ public class SettingsFragment extends MainActivityFragment
 				});
 			}
 			InterfacePrefsBuilder.addLanguage(a, s);
-			xfStaticPage(s, XfSettingsMarks.GRAY, o -> {
-				o.title = R.string.xf_updates;
-				o.subtitle = a.getPrefs().getBooleanPref(MainActivityPrefs.XF_UPDATE_CHECK) ?
-						R.string.xf_updates_sub_on : R.string.xf_updates_sub_off;
-				o.icon = R.drawable.xf_ic_update;
-			}, p -> {
-				p.addBooleanPref(o -> {
-					o.store = a.getPrefs();
-					o.pref = MainActivityPrefs.XF_UPDATE_CHECK;
-					o.title = R.string.xf_update_check;
-					o.subtitle = R.string.xf_update_check_sub;
-					o.icon = R.drawable.xf_ic_update;
-				});
-				p.addButton(o -> {
-					o.title = R.string.xf_update_check_now;
-					o.subtitle = R.string.xf_update_check_now_sub;
-					o.icon = R.drawable.refresh;
-					o.onClick = () -> me.aap.fermata.xf.XfUpdate.checkNow(a);
-				});
-			});
 			xfPage(s, XfSettingsMarks.GRAY, o -> {
 				o.title = R.string.xf_set_help;
 				o.subtitle = R.string.xf_set_help_sub;
@@ -1341,15 +1412,8 @@ public class SettingsFragment extends MainActivityFragment
 	private static void addAbout(PreferenceSet set, Context ctx) {
 		set.addButton(o -> {
 			o.title = R.string.app_version;
-			o.csubtitle = "xFermaTube " + XfConfig.RELEASE + " (FermataX " +
-					BuildConfig.VERSION_NAME + " / " + BuildConfig.VERSION_CODE + ")";
+			o.csubtitle = "OtoVizyon " + BuildConfig.VERSION_NAME + " / " + BuildConfig.VERSION_CODE;
 			o.icon = R.drawable.xf_ic_info;
-		});
-		set.addButton(o -> {
-			o.title = R.string.support_kofi_title;
-			o.subtitle = R.string.support_kofi_sub;
-			o.icon = R.drawable.xf_ic_coffee;
-			o.onClick = () -> Utils.openUrl(ctx, "https://ko-fi.com/namele55");
 		});
 	}
 

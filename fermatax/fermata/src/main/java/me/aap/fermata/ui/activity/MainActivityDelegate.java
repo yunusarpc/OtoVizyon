@@ -114,7 +114,6 @@ import me.aap.fermata.ui.view.ControlPanelView;
 import me.aap.fermata.ui.view.MediaItemListViewAdapter;
 import me.aap.fermata.ui.view.PhoneBottomMenuController;
 import me.aap.fermata.ui.view.PhonePlaybackCarHeaderController;
-import me.aap.fermata.ui.view.PhoneSupportBannerController;
 import me.aap.fermata.ui.view.UiShellController;
 import me.aap.fermata.ui.view.VideoView;
 import me.aap.utils.app.App;
@@ -159,7 +158,6 @@ public class MainActivityDelegate extends ActivityDelegate
 	private ContentLoadingProgressBar progressBar;
 	private PhoneBottomMenuController phoneBottomMenuController;
 	private PhonePlaybackCarHeaderController phonePlaybackCarHeaderController;
-	private PhoneSupportBannerController phoneSupportBannerController;
 	private final me.aap.fermata.ui.glass.rail.GlassNavigationRailController glassRailController = new me.aap.fermata.ui.glass.rail.GlassNavigationRailController();
 	private FutureSupplier<?> contentLoading;
 	private final AsyncOperationController contentOperations =
@@ -909,12 +907,6 @@ public class MainActivityDelegate extends ActivityDelegate
 		}
 	}
 
-	public void onPhoneResume() {
-		if (phoneSupportBannerController != null) {
-			phoneSupportBannerController.start();
-		}
-	}
-
 	private boolean isCurrentSplitMode() {
 		MediaEngine engine = getMediaServiceBinder().getCurrentEngine();
 		return getBody().isBothMode() && (engine != null) && engine.isSplitModeSupported();
@@ -1548,9 +1540,6 @@ public class MainActivityDelegate extends ActivityDelegate
 					a.findViewById(R.id.phone_open_on_car_strip),
 					a.findViewById(R.id.phone_open_on_car_toggle));
 			refreshPhonePlaybackCarHeader();
-			phoneSupportBannerController = new PhoneSupportBannerController(this,
-					a.findViewById(R.id.phone_support_banner));
-			phoneSupportBannerController.start();
 		}
 		controlPanel.bind(getMediaServiceBinder());
 		if (BuildConfig.DEBUG && (xfTestHook == null)) xfTestHook = me.aap.fermata.xf.XfTestHook.register(this);

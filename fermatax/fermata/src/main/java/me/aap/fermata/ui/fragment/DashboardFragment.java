@@ -49,6 +49,7 @@ import me.aap.fermata.ui.activity.MainActivityDelegate;
 import me.aap.fermata.ui.activity.MainActivityPrefs;
 import me.aap.fermata.ui.glass.dashboard.GlassDashboardController;
 import me.aap.fermata.ui.glass.dashboard.GlassDashboardLayout;
+import me.aap.fermata.ui.glass.dashboard.BentoDashboardView;
 import me.aap.fermata.ui.smarttop.SmartTopAction;
 import me.aap.fermata.ui.smarttop.SmartTopBinder;
 import me.aap.fermata.ui.smarttop.SmartTopCoordinator;
@@ -109,9 +110,7 @@ public class DashboardFragment extends MainActivityFragment
 													 @Nullable Bundle savedInstanceState) {
 		MainActivityDelegate a = getActivityDelegate();
 		if (a != null && a.getPrefs().isGlassTheme(a.isCarActivity())) {
-			GlassDashboardLayout glassLayout = new GlassDashboardLayout(a.getContext());
-			glassLayout.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-			return glassLayout;
+			return new BentoDashboardView(a.getContext(), a);
 		}
 		return inflater.inflate(R.layout.dashboard_fragment, container, false);
 	}
@@ -119,6 +118,13 @@ public class DashboardFragment extends MainActivityFragment
 	@Override
 	public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
 		super.onViewCreated(view, savedInstanceState);
+
+		if (view instanceof BentoDashboardView bento) {
+			prefs = getActivityDelegate().getPrefs();
+			prefs.addBroadcastListener(this);
+			bento.start();
+			return;
+		}
 
 		if (view instanceof GlassDashboardLayout) {
 			MainActivityDelegate activity = getActivityDelegate();
@@ -204,6 +210,7 @@ public class DashboardFragment extends MainActivityFragment
 
 	@Override
 	public void onDestroyView() {
+		if (getView() instanceof BentoDashboardView bento) bento.stop();
 		viewportState.invalidate();
 		if (viewportPreDraw != null) {
 			viewportPreDraw.removeListener();
@@ -237,6 +244,7 @@ public class DashboardFragment extends MainActivityFragment
 
 	@Override
 	public void onPreferenceChanged(PreferenceStore store, List<PreferenceStore.Pref<?>> prefs) {
+		if (getView() instanceof BentoDashboardView) return;
 		if (getView() instanceof me.aap.fermata.ui.glass.dashboard.GlassDashboardLayout glassLayout) {
 			MainActivityDelegate activity = getActivityDelegate();
 			if (MainActivityPrefs.hasThemePref(activity, prefs) || prefs.contains(MainActivityPrefs.GLASS_APPEARANCE)) {
@@ -296,6 +304,7 @@ public class DashboardFragment extends MainActivityFragment
 	}
 
 	public void reload() {
+		if (getView() instanceof BentoDashboardView) return;
 		if (getView() instanceof me.aap.fermata.ui.glass.dashboard.GlassDashboardLayout glassLayout) {
 			if (glassDashboardController != null) {
 				glassDashboardController.stop();

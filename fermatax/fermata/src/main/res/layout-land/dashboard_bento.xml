@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/bento_root_mobile" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#121316" android:orientation="horizontal" android:padding="14dp">
+    <LinearLayout android:id="@+id/bento_bottom_dock" android:layout_width="74dp" android:layout_height="match_parent" android:layout_marginTop="0dp" android:background="@drawable/bg_bento_dock" android:gravity="center_vertical" android:orientation="vertical" android:paddingHorizontal="8dp">
+        <TextView android:id="@+id/tab_bento_cockpit" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center" android:text="Kokpit" android:textColor="#34D399" android:textSize="11sp" android:textStyle="bold" />
+        <TextView android:id="@+id/tab_bento_map" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center" android:text="Harita" android:textColor="#9CA3AF" android:textSize="11sp" />
+        <TextView android:id="@+id/tab_bento_tv" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center" android:text="TV &amp; Video" android:textColor="#9CA3AF" android:textSize="11sp" />
+        <TextView android:id="@+id/tab_bento_apps" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center" android:text="Uygulamalar" android:textColor="#9CA3AF" android:textSize="11sp" />
+        <ImageButton android:id="@+id/btn_voice_assistant" android:layout_width="match_parent" android:layout_height="0dp" android:background="@drawable/bg_bento_speed_pill" android:src="@android:drawable/ic_btn_speak_now" android:tint="#FFFFFF" android:layout_weight="1" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:background="@drawable/bg_bento_pill" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp">
+            <TextView android:id="@+id/tv_bento_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="21:38 ◄" android:textColor="#F3F4F6" android:textSize="14sp" android:textStyle="bold" />
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+            <TextView android:id="@+id/tv_bento_speed" android:layout_width="wrap_content" android:layout_height="28dp" android:background="@drawable/bg_bento_speed_pill" android:gravity="center" android:paddingHorizontal="14dp" android:text="84 km/s" android:textColor="#34D399" android:textSize="13sp" android:textStyle="bold" />
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+            <TextView android:id="@+id/tv_bento_weather" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="18°C  ᛒ  Wi-Fi" android:textColor="#F3F4F6" android:textSize="13sp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="12dp" android:orientation="horizontal">
+            <LinearLayout android:id="@+id/card_bento_video" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginTop="0dp" android:background="@drawable/bg_bento_card_amber_border" android:orientation="vertical" android:padding="2dp" android:layout_weight="1.4">
+                <FrameLayout android:id="@+id/video_player_container" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="#1D2028">
+                    <TextView android:id="@+id/tv_live_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="12dp" android:background="@drawable/bg_bento_pill" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:text="● CANLI • TRT SPOR   HD" android:textColor="#F3F4F6" android:textSize="11sp" android:textStyle="bold" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:layout_gravity="bottom" android:layout_margin="10dp" android:background="@drawable/bg_bento_glass_bar" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="10dp">
+                        <ImageButton android:id="@+id/btn_video_play_pause" android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/bg_bento_circle_btn" android:src="@android:drawable/ic_media_pause" android:tint="#FFFFFF" />
+                        <SeekBar android:id="@+id/seek_video_progress" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="8dp" android:layout_weight="1" android:progress="35" />
+                        <ImageButton android:id="@+id/btn_video_prev" android:layout_width="28dp" android:layout_height="28dp" android:background="?attr/selectableItemBackgroundBorderless" android:src="@android:drawable/ic_media_previous" android:tint="#FFFFFF" />
+                        <ImageButton android:id="@+id/btn_video_next" android:layout_width="28dp" android:layout_height="28dp" android:background="?attr/selectableItemBackgroundBorderless" android:src="@android:drawable/ic_media_next" android:tint="#FFFFFF" />
+                        <ImageButton android:id="@+id/btn_video_fullscreen" android:layout_width="28dp" android:layout_height="28dp" android:background="?attr/selectableItemBackgroundBorderless" android:src="@android:drawable/ic_menu_crop" android:tint="#FFFFFF" />
+                    </LinearLayout>
+                </FrameLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="14dp" android:paddingVertical="10dp">
+                    <TextView android:id="@+id/tv_video_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Yol Müziği &amp; Canlı Yayın Radyo FM" android:textColor="#F3F4F6" android:textSize="15sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/tv_video_subtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sürüş Modu Aktif" android:textColor="#9CA3AF" android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical">
+                <LinearLayout android:id="@+id/card_bento_nav" android:layout_width="match_parent" android:layout_height="104dp" android:layout_marginTop="0dp" android:background="@drawable/bg_bento_emerald" android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
+                    <ImageView android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/bg_bento_card_standard" android:padding="8dp" android:src="@android:drawable/ic_menu_directions" android:tint="#34D399" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="350 m" android:textColor="#34D399" android:textSize="18sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sağa Dönün" android:textColor="#F3F4F6" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Atatürk Bulvarı" android:textColor="#9CA3AF" android:textSize="12sp" />
+                    </LinearLayout>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Varış: 14:45 • 12 km" android:textColor="#9CA3AF" android:textSize="10sp" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="12dp" android:layout_weight="1" android:orientation="horizontal">
+                    <LinearLayout android:id="@+id/card_bento_music" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="6dp" android:layout_weight="1.05" android:background="@drawable/bg_bento_amber" android:orientation="vertical" android:padding="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Akustik Sürüş Listesi" android:textColor="#F3F4F6" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Canlı Yayın Radyo 98.0" android:textColor="#9CA3AF" android:textSize="11sp" />
+                        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                            <ImageButton android:id="@+id/btn_music_play_pause" android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/bg_bento_pill" android:src="@android:drawable/ic_media_pause" android:tint="#FFFFFF" />
+                            <ImageButton android:id="@+id/btn_music_next" android:layout_width="30dp" android:layout_height="30dp" android:layout_marginStart="6dp" android:background="?attr/selectableItemBackgroundBorderless" android:src="@android:drawable/ic_media_next" android:tint="#FFFFFF" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="6dp" android:layout_weight="0.95" android:orientation="vertical">
+                        <LinearLayout android:id="@+id/card_bento_channels" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginBottom="6dp" android:layout_weight="1" android:background="@drawable/bg_bento_card_standard" android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Hızlı Kanallar" android:textColor="#F3F4F6" android:textSize="13sp" android:textStyle="bold" />
+                            <TextView android:id="@+id/btn_quick_trt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="#272A32" android:paddingHorizontal="6dp" android:paddingVertical="4dp" android:text="TRT 1" android:textColor="#FFFFFF" android:textSize="9sp" android:textStyle="bold" />
+                            <TextView android:id="@+id/btn_quick_haber" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:background="#EF4444" android:paddingHorizontal="6dp" android:paddingVertical="4dp" android:text="HABER" android:textColor="#FFFFFF" android:textSize="9sp" android:textStyle="bold" />
+                        </LinearLayout>
+                        <LinearLayout android:id="@+id/card_bento_eq" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="6dp" android:layout_weight="1" android:background="@drawable/bg_bento_card_standard" android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ses &amp; Ekolayzır" android:textColor="#F3F4F6" android:textSize="13sp" android:textStyle="bold" />
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dolby Atmos 3D" android:textColor="#9CA3AF" android:textSize="10sp" />
+                            </LinearLayout>
+                            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_sort_by_size" android:tint="#9CA3AF" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

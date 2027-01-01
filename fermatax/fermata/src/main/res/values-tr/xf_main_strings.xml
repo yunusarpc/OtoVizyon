@@ -153,7 +153,7 @@
     <string name="xf_fix_try_again" translatable="false">Tekrar dene</string>
     <string name="xf_fix_ok" translatable="false">Düzeltilecek bir şey yok: uygulama telefonun yükleyicisi tarafından Google Play Store’dan yüklenmiş olarak kayıtlı.</string>
     <string name="xf_fix_no_settings" translatable="false">Bu ayar sayfası buradan açılamıyor. Telefonun Ayarlar uygulamasından açın.</string>
-    <string name="xf_fix_notif_title" translatable="false">xFermaTube: yükleme kaynağını düzelt</string>
+    <string name="xf_fix_notif_title" translatable="false">OtoVizyon: yükleme kaynağını düzelt</string>
     <string name="xf_fix_notif_prompt" translatable="false">6 haneli eşleştirme kodunu buraya yazın.</string>
     <string name="xf_fix_notif_hint" translatable="false">Eşleştirme kodu</string>
     <string name="xf_fix_notif_installing" translatable="false">Eşleştirildi. Yükleyici penceresinde Güncelle’ye dokunun.</string>

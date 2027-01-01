@@ -132,7 +132,7 @@ public final class GlassThemeManager {
             }
         } catch (Throwable ignored) {}
 
-        // 10. Broadcast event to all registered controllers (e.g. PhonePlaybackCarHeaderController, PhoneSupportBannerController, web listeners)
+        // 10. Broadcast event to registered controllers.
         activity.fireBroadcastEvent(FRAGMENT_CONTENT_CHANGED);
     }
 
