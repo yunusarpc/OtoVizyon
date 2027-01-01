@@ -26,7 +26,7 @@ It brings local media, IPTV, Xtream and Stalker Portal, Internet Radio, Podcasts
 
 ## Continuous integration
 
-Every pull request targeting `main` and every push to `main` runs the repository's verification pipeline. CI executes the Mobile and Auto unit suites, Web/TV UI-shell guards, UI single-writer and architecture boundary guards, Android Lint, and a three-dot `git diff --check` against the pull-request base (or push base). After every successful run, the workflow packages and uploads exactly one unsigned universal debug APK for phone and Android Auto/DHU device testing. Release signing and publishing remain separate maintainer actions.
+The Debug APK workflow runs on pushes to `main` and can also be started manually. It verifies the production feature graph, then packages and uploads a universal Auto debug APK containing the install-time features and common Android ABIs. Release signing and publishing remain separate maintainer actions.
 
 ## Highlights
 
