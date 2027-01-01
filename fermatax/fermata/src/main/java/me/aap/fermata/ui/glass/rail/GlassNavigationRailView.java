@@ -369,7 +369,7 @@ public class GlassNavigationRailView extends FrameLayout {
         // xFermata: [5] Back, [6] Refresh, [7] History (YouTube's), [8] Web, [9] Bookmarks (Web's)
         // [10] Files (video files on the phone, 2026-12-19)
         // (0–4 keep their places, updateSelectedRoute uses them)
-        actionButtons = new View[xf ? 11 : 5];
+        actionButtons = new View[xf ? 12 : 5];
 
         // Button 1: Home. xFermata: the YouTube program
         actionButtons[0] = createButton(context, xf ? R.drawable.youtube : R.drawable.home,
@@ -379,13 +379,17 @@ public class GlassNavigationRailView extends FrameLayout {
                 // Already in YouTube: its home page. Elsewhere (Web, settings): back to YouTube.
                 if (xfIsActive(R.id.youtube_fragment) &&
                         (activity.getActiveFragment() instanceof me.aap.fermata.xf.XfNavigable n)) n.xfHome();
-                else activity.showPrimaryRoot();
+                else activity.showYoutube();
             } else {
                 activity.showFragment(R.id.dashboard_fragment);
             }
         });
 
         if (xf) {
+            // The Bento start screen
+            actionButtons[11] = createButton(context, R.drawable.home, R.string.home, false, () -> {
+                if (activity != null) activity.showDashboard();
+            });
             // The top bar with Back and Refresh is hidden on the car screen, so they are here.
             actionButtons[5] = createButton(context, R.drawable.ic_arrow_back, R.string.xf_back, false,
                     this::xfGoBack);
@@ -410,7 +414,7 @@ public class GlassNavigationRailView extends FrameLayout {
                 xfShowWeb();
             });
             // Video files kept on the phone: for a road without mobile network.
-            actionButtons[10] = createButton(context, me.aap.utils.R.drawable.folder, "Files", false, () -> {
+            actionButtons[10] = createButton(context, me.aap.utils.R.drawable.folder, "Dosyalar", false, () -> {
                 if (activity != null) activity.showFragment(R.id.folders_fragment);
             });
             if (!me.aap.fermata.xf.XfConfig.WEB_PROTO) {
@@ -450,7 +454,7 @@ public class GlassNavigationRailView extends FrameLayout {
             // Three groups with a line between them (see xfDrawGroupLines), so it is clear what belongs
             // to what: YouTube with its History | Web with its Bookmarks | what works everywhere
             // (Back, Refresh, Settings)
-            xfGroups = new int[][]{{0, 7}, {8, 9}, {10}, {5, 6, 1, 2, 3, 4}};
+            xfGroups = new int[][]{{11}, {0, 7}, {8, 9}, {10}, {5, 6, 1, 2, 3, 4}};
             for (int[] group : xfGroups) {
                 for (int i : group) railContainer.addView(actionButtons[i]);
             }
@@ -469,7 +473,7 @@ public class GlassNavigationRailView extends FrameLayout {
             return;
         }
         if (web) xfShowWeb();
-        else activity.showPrimaryRoot();
+        else activity.showYoutube();
         postDelayed(() -> {
             if ((activity != null) && xfIsActive(program)) xfDoProgramAction(web);
         }, 400);
@@ -652,8 +656,9 @@ public class GlassNavigationRailView extends FrameLayout {
         ActivityFragment frag = activity.getActiveFragment();
         int activeId = (frag != null) ? frag.getFragmentId() : 0;
 
-        actionButtons[0].setSelected((activeId == R.id.dashboard_fragment) ||
-                (me.aap.fermata.xf.XfConfig.YOUTUBE_ONLY && (activeId == R.id.youtube_fragment)));
+        actionButtons[0].setSelected(me.aap.fermata.xf.XfConfig.YOUTUBE_ONLY ?
+                (activeId == R.id.youtube_fragment) : (activeId == R.id.dashboard_fragment));
+        if (actionButtons.length > 11) actionButtons[11].setSelected(activeId == R.id.dashboard_fragment);
         actionButtons[1].setSelected(false);
         actionButtons[2].setSelected(activeId == R.id.glass_addons_catalog_fragment);
         actionButtons[3].setSelected(activeId == R.id.settings_fragment);

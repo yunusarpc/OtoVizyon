@@ -742,5 +742,24 @@
     <string name="bento_voice">Sesli asistan</string>
     <string name="bento_settings">Ayarlar</string>
     <string name="bento_audio_settings">Ses ve ekolayzır ayarları</string>
+
+    <!-- Media hub: Turkish for every locale, like the stations it lists. -->
+    <string name="hub_tv" translatable="false">Canlı TV</string>
+    <string name="hub_radio_music" translatable="false">Radyo ve Müzik</string>
+    <string name="hub_tab_tv" translatable="false">TV</string>
+    <string name="hub_tab_radio" translatable="false">Radyo</string>
+    <string name="hub_tab_music" translatable="false">Müziğim</string>
+    <string name="hub_loading" translatable="false">Yükleniyor…</string>
+    <string name="hub_list_failed" translatable="false">Kanal listesi yüklenemedi</string>
+    <string name="hub_music_permission" translatable="false">Cihazınızdaki müzikleri çalmak için izin verin.</string>
+    <string name="hub_music_permission_car" translatable="false">Müzik iznini araç park halindeyken telefondan verin.</string>
+    <string name="hub_allow" translatable="false">İzin ver</string>
+    <string name="hub_no_music" translatable="false">Cihazda müzik dosyası bulunamadı</string>
+    <string name="hub_shuffle" translatable="false">Tümünü karışık çal</string>
+    <string name="hub_settings_title" translatable="false">Canlı TV</string>
+    <string name="hub_custom_m3u" translatable="false">Özel M3U bağlantısı</string>
+    <string name="hub_youtube_music" translatable="false">YouTube Music</string>
+    <string name="hub_youtube" translatable="false">YouTube</string>
+    <string name="hub_youtube_music_playing" translatable="false">Arka planda çalmaya hazır</string>
 </resources>
 

@@ -29,6 +29,7 @@ public class GlassDashboardLayout extends FrameLayout {
 
     private View headerView, speedoCard, navWeatherCard, mediaCard, quickBarView;
     private Runnable tvAction, voiceAction, audioAction, settingsAction;
+    private Runnable musicAction, youtubeMusicAction, youtubeAction;
     private boolean split;
     private Mode lastMode;
 
@@ -55,6 +56,21 @@ public class GlassDashboardLayout extends FrameLayout {
         settingsAction = settings;
         lastMode = null;
         requestLayout();
+    }
+
+    public void setMediaActions(Runnable music, Runnable youtubeMusic, Runnable youtube) {
+        musicAction = music;
+        youtubeMusicAction = youtubeMusic;
+        youtubeAction = youtube;
+        lastMode = null;
+        requestLayout();
+    }
+
+    private TextView amberButton(String symbol, int label, Runnable action) {
+        TextView v = button(symbol, label, action);
+        v.setTextColor(0xFFFBBF24);
+        v.setBackground(background(0xFF282016, 18));
+        return v;
     }
 
     public View getQuickBarView() { return quickBarView; }
@@ -213,6 +229,9 @@ public class GlassDashboardLayout extends FrameLayout {
             add(content, tvCard(), 150, 10);
             add(content, navWeatherCard, 250, 10);
             add(content, mediaCard, 220, 10);
+            add(content, amberButton("♫", R.string.hub_radio_music, musicAction), 56, 10);
+            add(content, amberButton("♪", R.string.hub_youtube_music, youtubeMusicAction), 56, 10);
+            add(content, amberButton("▶", R.string.hub_youtube, youtubeAction), 56, 10);
             add(content, button("▦", R.string.bento_channels, tvAction), 56, 10);
             add(content, button("≋", R.string.bento_audio_settings, audioAction), 56, 10);
             add(content, speedoCard, 180, 10);
@@ -241,6 +260,19 @@ public class GlassDashboardLayout extends FrameLayout {
                 detach(mediaCard);
                 center.addView(mediaCard, new LinearLayout.LayoutParams(-1, 0, 1));
             }
+            LinearLayout media = new LinearLayout(getContext());
+            for (TextView b : new TextView[]{
+                    amberButton("♫", R.string.hub_radio_music, musicAction),
+                    amberButton("♪", R.string.hub_youtube_music, youtubeMusicAction),
+                    amberButton("▶", R.string.hub_youtube, youtubeAction)}) {
+                b.setPadding(dp(8), 0, dp(8), 0);
+                b.setGravity(Gravity.CENTER);
+                b.setTextSize(12);
+                media.addView(b, new LinearLayout.LayoutParams(0, -1, 1));
+            }
+            LinearLayout.LayoutParams mediaLp = new LinearLayout.LayoutParams(-1, dp(48));
+            mediaLp.topMargin = dp(8);
+            center.addView(media, mediaLp);
             LinearLayout side = column();
             row.addView(side, new LinearLayout.LayoutParams(0, -1, 1));
             if (navWeatherCard != null) {

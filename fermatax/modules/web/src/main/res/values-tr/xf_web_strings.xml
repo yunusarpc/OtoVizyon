@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="ExtraTranslation,Untranslatable">
+    <string name="xf_max_quality" translatable="false">En yüksek kalite sınırı</string>
+    <string name="xf_max_quality_sub" translatable="false">%1$s. Daha yüksek çözünürlük yalnızca pil ve veri harcar: gecikmeli görüntü 1280 pikselden geniş çizilmez.</string>
+    <string name="xf_max_quality_none" translatable="false">Sınır yok</string>
+    <string name="xf_sync_badge" translatable="false">A/V senkron rozetini göster (⏱)</string>
+    <string name="xf_sync_badge_sub" translatable="false">Gizliyken de senkron çalışır</string>
+    <string name="xf_badge_pos_yt" translatable="false">YouTube’da ⏱ konumu</string>
+    <string name="xf_badge_pos_web" translatable="false">Web’de ⏱ konumu</string>
+    <string name="xf_badge_pos_sub" translatable="false">%1$s. ⏱ simgesini videoda parmağınızla da sürükleyebilirsiniz; bıraktığınız yerde kalır.</string>
+    <string name="xf_badge_pos_tl" translatable="false">Sol üst</string>
+    <string name="xf_badge_pos_tr" translatable="false">Sağ üst</string>
+    <string name="xf_badge_pos_bl" translatable="false">Sol alt</string>
+    <string name="xf_badge_pos_br" translatable="false">Sağ alt</string>
+    <string name="xf_badge_pos_drag" translatable="false">Sürüklediğim yer</string>
+    <string name="xf_link_probe" translatable="false">Senkron sinyali</string>
+    <string name="xf_link_probe_sub" translatable="false">%1$s. Her 🎤 ölçümünde uygulama kısa bir sinyal çalar ve aracın bunu ne kadar geç çaldığını duyar: otomatik senkron, sesini vermeyen (DRM) sitelerde de çalışır. Kapalı: bu sitelerde gecikme elle ayarlanır.</string>
+    <string name="xf_link_probe_off" translatable="false">Kapalı</string>
+    <string name="xf_link_probe_hi" translatable="false">Duyulmayan ton (18–19,5 kHz)</string>
+    <string name="xf_link_probe_lo" translatable="false">Duyulan cıvıltı (2–4 kHz)</string>
+    <string name="xf_chapters" translatable="false">Bölümler</string>
+    <string name="xf_chapters_none" translatable="false">Bu videoda bölüm yok</string>
+    <string name="xf_chapter_next" translatable="false">Sonraki bölüm</string>
+    <string name="xf_chapter_prev" translatable="false">Önceki bölüm</string>
+    <string name="xf_group_video" translatable="false">Video</string>
+    <string name="xf_group_audio" translatable="false">Ses</string>
+    <string name="xf_group_other" translatable="false">Diğer</string>
+    <string name="xf_subtitles" translatable="false">Altyazılar</string>
+    <string name="xf_subtitles_off" translatable="false">Kapalı</string>
+    <string name="xf_subtitles_none" translatable="false">Bu videoda altyazı yok</string>
+    <string name="xf_subtitles_translate" translatable="false">Otomatik çeviri: %1$s</string>
+    <string name="xf_audio_track" translatable="false">Ses parçası</string>
+    <string name="xf_loop" translatable="false">Videoyu tekrarla</string>
+    <string name="xf_stable_volume" translatable="false">Sabit ses düzeyi</string>
+    <string name="xf_sync_test" translatable="false">Senkron testi (flaş + bip)</string>
+    <string name="xf_cam_sync" translatable="false">Ses ve görüntüyü eşitle (kamera)</string>
+    <string name="xf_cam_sync_sub" translatable="false">Araç park halinde ve bağlıyken yaklaşık bir dakika. Telefon kamerası araç ekranını izler.</string>
+    <string name="stremio_open_on_car_failed" translatable="false">Bu Stremio yayını araç ekranında açılamadı.</string>
+    <string name="tiktok_for_you" translatable="false">Senin İçin</string>
+</resources>

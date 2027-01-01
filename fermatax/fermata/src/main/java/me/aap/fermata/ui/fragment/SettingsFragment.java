@@ -12,6 +12,7 @@ import android.content.pm.ResolveInfo;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.text.InputType;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -450,6 +451,14 @@ public class SettingsFragment extends MainActivityFragment
 			audioEffectsSet.addView(o -> o.view = () ->
 					new me.aap.fermata.ui.view.AudioEffectsScreenView(ctx, draft, callback));
 		}
+
+		PreferenceSet media = set.subSet(o -> o.title = R.string.hub_settings_title);
+		media.addStringPref(o -> {
+			o.store = FermataApplication.get().getPreferenceStore();
+			o.pref = MediaHubFragment.CUSTOM_M3U;
+			o.title = R.string.hub_custom_m3u;
+			o.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI;
+		});
 
 		// The phone's lists are chosen in the row or in a bottom sheet (ListChoice); the car screen keeps its menus
 		class XfAdapter extends PreferenceViewAdapter implements ListChoice.Host {

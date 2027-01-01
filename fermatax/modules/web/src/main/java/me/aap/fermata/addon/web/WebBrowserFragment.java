@@ -96,8 +96,12 @@ public class WebBrowserFragment extends MainActivityFragment
 		FermataChromeClient chromeClient = createChromeClient(webView, fullScreenView);
 		webView.init(addon, webClient, chromeClient);
 		webView.setSourceFragment(this);
-		addon.attachRuntimeFragment(this);
-		if (!addon.attachExternalFragment(this)) webView.loadBaselineUrl(getInitialUrl(addon));
+		// The YouTube Music tab must not take over the browser's playback attachments
+		boolean music = this instanceof YoutubeMusicFragment;
+		if (!music) addon.attachRuntimeFragment(this);
+		if (music || !addon.attachExternalFragment(this)) {
+			webView.loadBaselineUrl(getInitialUrl(addon));
+		}
 		MainActivityDelegate.getActivityDelegate(ctx).onSuccess(this::registerListeners);
 	}
 
@@ -360,7 +364,8 @@ public class WebBrowserFragment extends MainActivityFragment
 		FermataWebView v = getWebView();
 
 		if (v != null) {
-			if (!(this instanceof YoutubeFragment) && isYoutubeUri(Uri.parse(url)) &&
+			if (!(this instanceof YoutubeFragment) && !(this instanceof YoutubeMusicFragment) &&
+					isYoutubeUri(Uri.parse(url)) &&
 					AddonManager.get().hasAddon(me.aap.fermata.R.id.youtube_fragment)) {
 				String u = url;
 				MainActivityDelegate.getActivityDelegate(requireContext()).onSuccess(a -> {
@@ -372,7 +377,7 @@ public class WebBrowserFragment extends MainActivityFragment
 			}
 		} else {
 			WebBrowserAddon addon = getAddon();
-			if (addon != null) addon.setLastUrl(url);
+			if ((addon != null) && !(this instanceof YoutubeMusicFragment)) addon.setLastUrl(url);
 		}
 	}
 

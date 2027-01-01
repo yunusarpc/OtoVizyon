@@ -53,7 +53,8 @@
 
     <application
 		android:banner="@drawable/banner"
-		android:icon="@drawable/launcher">
+		android:icon="@drawable/launcher"
+		android:roundIcon="@drawable/launcher">
 		<activity
 			android:name="me.aap.fermata.ui.activity.MainActivity"
 			android:excludeFromRecents="false"

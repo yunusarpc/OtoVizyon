@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turkish text for strings that are English-only in values/. Marked translatable="false" so the
+     locale key-parity tests keep skipping them. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="ExtraTranslation,Untranslatable">
+    <string name="xf_back" translatable="false">Geri</string>
+    <string name="xf_tool_chapters" translatable="false">Bölümler</string>
+    <string name="xf_tool_cc" translatable="false">Altyazı</string>
+    <string name="xf_tool_quality" translatable="false">Kalite</string>
+    <string name="xf_tool_more" translatable="false">Daha fazla</string>
+    <string name="xf_not_now" translatable="false">Şimdi değil</string>
+    <string name="xf_account_section" translatable="false">YouTube hesabı</string>
+    <string name="xf_account_sign_in" translatable="false">YouTube’da oturum aç</string>
+    <string name="xf_account_switch" translatable="false">YouTube hesabı</string>
+    <string name="xf_account_signed_in" translatable="false">Oturum açık. Araç ekranı aynı hesabı kullanır.</string>
+    <string name="xf_account_signed_out" translatable="false">Oturum açılmadı. Burada bir kez oturum açın, araç ekranı aynı hesabı kullanır.</string>
+    <string name="xf_account_sign_out" translatable="false">Oturumu kapat</string>
+    <string name="xf_account_sign_out_sub" translatable="false">Telefonda ve araç ekranında</string>
+    <string name="xf_account_signed_in_done" translatable="false">YouTube oturumu açıldı.</string>
+    <string name="xf_account_signed_out_done" translatable="false">YouTube oturumu kapatıldı.</string>
+    <string name="xf_overlay_pref" translatable="false">Donan araç görüntüsü için ek yardım</string>
+    <string name="xf_overlay_pref_on" translatable="false">Açık (“Diğer uygulamaların üzerinde göster” izni verildi). Normalde gerekmez.</string>
+    <string name="xf_overlay_pref_off" translatable="false">Kapalı, normalde gerekmez. Yalnızca ses devam ederken araç görüntüsü hâlâ donuyorsa: “Diğer uygulamaların üzerinde göster” bölümünde xFermaTube’a izin verin (Samsung: “Üstte göster”).</string>
+    <string name="xf_car_mode" translatable="false">Araç bağlantısı</string>
+    <string name="xf_car_mode_aa" translatable="false">Şu an: Android Auto (her zamanki yol)</string>
+    <string name="xf_car_mode_proj" translatable="false">Şu an: kabloyla xFermaTube Projection (Android Auto yerine). Kablosuz için: Bluetooth ve Yakındaki cihazlar iznini verin</string>
+    <string name="xf_car_mode_proj_wireless" translatable="false">Şu an: kabloyla veya aracın Wi-Fi’si üzerinden xFermaTube Projection (Android Auto yerine)</string>
+    <string name="xf_car_mode_choice_aa" translatable="false">Android Auto (her zamanki yol)</string>
+    <string name="xf_car_mode_choice_cable" translatable="false">xFermaTube Projection (kabloyla veya aracın Wi-Fi’si üzerinden)</string>
+    <string name="xf_car_mode_choice_wireless" translatable="false">Aracın Wi-Fi’si üzerinden xFermaTube Projection (Bluetooth ve Yakındaki cihazlar izni ister)</string>
+    <string name="xf_car_mode_use_aa" translatable="false">Android Auto kullan</string>
+    <string name="xf_car_mode_use_aa_sub" translatable="false">Her zamanki, test edilmiş yol: Android Auto xFermaTube’u araçta gösterir. Android Auto uygulaması kapalıysa sonraki ekranda açın.</string>
+    <string name="xf_car_mode_use_proj" translatable="false">xFermaTube Projection kullan</string>
+    <string name="xf_car_mode_use_proj_sub" translatable="false">Deneysel: telefon araç ekranını kabloyla veya aracın Wi-Fi’si üzerinden kendisi sürer, ses araçtan gelir. Sonraki ekranda Android Auto uygulamasını kapatın.</string>
+    <string name="xf_car_mode_aa_app" translatable="false">Android Auto uygulaması</string>
+    <string name="xf_car_mode_aa_app_on" translatable="false">Açık. Projection için kapalı olmalı (yoksa aracı önce o alır).</string>
+    <string name="xf_car_mode_aa_app_off" translatable="false">Kapalı. Android Auto için açık olmalı.</string>
+    <string name="xf_car_mode_aa_app_missing" translatable="false">Yüklü değil</string>
+    <string name="xf_car_mode_turn_aa_off" translatable="false">Projection açık. Şimdi Android Auto için “Devre dışı bırak”a dokunun.</string>
+    <string name="xf_car_mode_turn_aa_on" translatable="false">Android Auto modu açık. Şimdi Android Auto için “Etkinleştir”e dokunun.</string>
+    <string name="xf_touch_cal" translatable="false">Araç dokunmatik ekranını kalibre et</string>
+    <string name="xf_touch_cal_sub" translatable="false">Dokunuşlar parmağınızın yanına denk geliyorsa: telefon araca bağlıyken buraya, sonra araç ekranındaki işaretlere dokunun.</string>
+    <string name="xf_touch_cal_started" translatable="false">Şimdi araç ekranındaki işaretlere dokunun.</string>
+    <string name="xf_touch_cal_no_car" translatable="false">Önce telefonu araca bağlayın (araç ekranında xFermaTube Projection).</string>
+    <string name="xf_touch_cal_clear" translatable="false">Dokunma kalibrasyonunu kaldır</string>
+    <string name="xf_cert_title" translatable="false">Telefon sertifikası</string>
+    <string name="xf_cert_none" translatable="false">Kendinden imzalı (üretilmiş). Bazı araçlar kabul etmez.</string>
+    <string name="xf_cert_current" translatable="false">Kullanılan: %1$s</string>
+    <string name="xf_cert_import" translatable="false">Sertifika içe aktar…</string>
+    <string name="xf_cert_import_sub" translatable="false">İki dosyayı birlikte seçin: certificate.pem ve private-key.pem (ilkine uzun basın, sonra ikinciye dokunun).</string>
+    <string name="xf_cert_pick_key" translatable="false">Sertifika okundu. Şimdi özel anahtar dosyasını seçin (private-key.pem).</string>
+    <string name="xf_cert_pick_cert" translatable="false">Özel anahtar okundu. Şimdi sertifika dosyasını seçin (certificate.pem).</string>
+    <string name="xf_cert_import_ok" translatable="false">Sertifika içe aktarıldı: %1$s</string>
+    <string name="xf_cert_import_failed" translatable="false">İçe aktarma başarısız: %1$s</string>
+    <string name="xf_cert_p12_password" translatable="false">PKCS#12 parolası</string>
+    <string name="xf_cert_remove" translatable="false">“%1$s” sertifikasını kaldır</string>
+    <string name="xf_phone_apps" translatable="false">Araç sesi ve Waze</string>
+    <string name="xf_phone_apps_start" translatable="false">Şimdi başlat</string>
+    <string name="xf_phone_apps_start_sub" translatable="false">Çalışmıyor. Şimdi başlatmak için dokunun (Wi‑Fi gerekir). Telefon yeniden başlatıldığında veya güncellemeden sonra Wi‑Fi’ye ilk bağlanışta kendiliğinden de başlar, ardından Wi‑Fi olmadan çalışmayı sürdürür.</string>
+    <string name="xf_phone_apps_running" translatable="false">Çalışıyor</string>
+    <string name="xf_phone_apps_running_sub" translatable="false">Telefonun sesi araca gider ve bölünmüş ekranda Waze gösterilebilir.</string>
+    <string name="xf_phone_apps_starting" translatable="false">Başlatılıyor…</string>
+    <string name="xf_phone_apps_starting_sub" translatable="false">Araç sesi ve Waze başlatılıyor. Bir dakika sürebilir.</string>
+    <string name="xf_phone_apps_failed_notif_title" translatable="false">Araç sesi ve Waze başlatılamadı</string>
+    <string name="xf_phone_apps_failed_notif_text" translatable="false">Düzeltmek için dokunun.</string>
+    <string name="xf_aa_check" translatable="false">Android Auto kurulum denetimi</string>
+    <string name="xf_aa_check_sub" translatable="false">Uygulamanın nasıl yüklendiğini gösterir. Android Auto yalnızca ses girdisini gösteriyorsa kullanın.</string>
+    <string name="xf_share" translatable="false">Paylaş</string>
+    <string name="xf_copied" translatable="false">Kopyalandı</string>
+    <string name="xf_bookmark_add" translatable="false">Bu sayfayı yer imlerine ekle</string>
+    <string name="xf_bookmark_remove" translatable="false">Bu sayfayı yer imlerinden kaldır</string>
+    <string name="xf_log" translatable="false">Uygulama günlüğü</string>
+    <string name="xf_log_sub" translatable="false">Uygulamanın son yaptıkları: araç ekranı, senkron ölçümleri, sorunlar. Sorun bildirirken kopyalayın.</string>
+    <string name="xf_log_clear" translatable="false">Temizle</string>
+    <string name="xf_close" translatable="false">Kapat</string>
+    <string name="xf_sync_section" translatable="false">Ses ve görüntü senkronu</string>
+    <string name="xf_install_section" translatable="false">Kurulum ve güncellemeler</string>
+    <string name="xf_app_section" translatable="false">Uygulama</string>
+    <string name="xf_more_sync" translatable="false">Diğer senkron ayarları</string>
+    <string name="xf_more_sync_sub" translatable="false">Videodaki ⏱ konumu, senkron sinyali</string>
+    <string name="xf_appearance" translatable="false">Görünüm ve dil</string>
+    <string name="xf_appearance_sub" translatable="false">Gündüz veya gece, yan çubuk, oynatıcı boyutu, dil</string>
+    <string name="xf_car_controls_size" translatable="false">Araç ekranındaki oynatıcı denetimleri</string>
+    <string name="xf_car_controls_size_sub" translatable="false">%s. Araç ekranına göre kendiliğinden ayarlanır; düğmeler çok büyük veya küçükse değiştirin.</string>
+    <string name="xf_car_controls_size_auto" translatable="false">Otomatik</string>
+    <string name="xf_controls_size" translatable="false">Denetim boyutu</string>
+    <string name="xf_controls_size_hint" translatable="false">Otomatik, araç ekranına uyar. Çubuk hemen değişir.</string>
+    <string name="xf_updates" translatable="false">Güncellemeler</string>
+    <string name="xf_updates_sub_on" translatable="false">GitHub günde bir kez denetlenir</string>
+    <string name="xf_updates_sub_off" translatable="false">Otomatik denetim kapalı</string>
+    <string name="xf_help" translatable="false">Yardım ve sorun giderme</string>
+    <string name="xf_help_sub" translatable="false">Uygulama günlüğü, Android Auto kurulum denetimi</string>
+    <string name="xf_update_check" translatable="false">Güncellemeleri denetle</string>
+    <string name="xf_update_check_sub" translatable="false">Uygulama telefonda açıldığında günde bir kez GitHub’a daha yeni bir xFermaTube olup olmadığı sorulur. İsteğin kendisi dışında hiçbir şey gönderilmez.</string>
+    <string name="xf_update_check_now" translatable="false">Güncellemeleri şimdi denetle</string>
+    <string name="xf_update_check_now_sub" translatable="false">GitHub’a hemen sorar.</string>
+    <string name="xf_update_checking" translatable="false">Güncellemeler denetleniyor…</string>
+    <string name="xf_update_none" translatable="false">En son sürümü kullanıyorsunuz (%1$s).</string>
+    <string name="xf_update_failed" translatable="false">Güncelleme denetimi başarısız (%1$s).</string>
+    <string name="xf_update_title" translatable="false">xFermaTube %1$s yayınlandı</string>
+    <string name="xf_update_message" translatable="false">Sizdeki sürüm %1$s. Yeni sürüm şimdi indirilip yüklensin mi? Ayarlarınız ve oturumunuz korunur.\n\nTelefonun yükleyicisi Güncelle ile onay ister. Sonrasında video uygulaması araç ekranından kaybolursa uygulamayı açıp Şimdi düzelt’e dokunun.</string>
+    <string name="xf_update_now" translatable="false">Güncelle</string>
+    <string name="xf_update_skip" translatable="false">Bu sürümü atla</string>
+    <string name="xf_update_downloading" translatable="false">Güncelleme indiriliyor…</string>
+    <string name="xf_update_allow_title" translatable="false">Güncellemenin yüklenmesine izin verin</string>
+    <string name="xf_update_allow" translatable="false">Güncellemeyi yüklemek için xFermaTube’un uygulama yükleme iznine ihtiyacı var. Ayarı aç’a dokunun, Bu kaynaktan izin ver’i açın, geri dönüp tekrar Güncelle’ye dokunun (Ayarlar → Güncellemeleri şimdi denetle).</string>
+    <string name="xf_update_open_setting" translatable="false">Ayarı aç</string>
+    <string name="xf_fix_title" translatable="false">Yükleme kaynağını düzelt</string>
+    <string name="xf_fix_sub" translatable="false">Android Auto video uygulamasını göstersin diye uygulamayı Google Play Store’dan gelmiş gibi yeniden yükler.</string>
+    <string name="xf_fix_now" translatable="false">Şimdi düzelt</string>
+    <string name="xf_fix_open" translatable="false">Düzeltmeyi aç</string>
+    <string name="xf_fix_ask_title" translatable="false">Android Auto video uygulamasını gizleyebilir</string>
+    <string name="xf_fix_ask" translatable="false">Bu xFermaTube kopyası Google Play Store’dan yüklenmiş olarak kayıtlı değil (yükleyici: %1$s, başlatan: %2$s). Android Auto bu durumda genellikle yalnızca ses girdisini gösterir.\n\nUygulama bunu kendisi düzeltebilir: telefonun yükleyicisinden uygulamayı Google Play Store’dan geliyor olarak yeniden yüklemesini ister. Güncelle’ye bir dokunuşla onaylarsınız. Ayarlar ve oturum korunur, PC veya Wi‑Fi gerekmez.\n\nVideo uygulaması araçta zaten görünüyorsa Şimdi değil’e dokunun.</string>
+    <string name="xf_fix_done_title" translatable="false">Yükleme kaynağı düzeltildi</string>
+    <string name="xf_fix_done" translatable="false">Uygulama artık telefonun yükleyicisi tarafından Google Play Store’dan yüklenmiş olarak kayıtlı. Android Auto’yu zorla durdurun veya telefonu araca yeniden bağlayın: video uygulaması (oynat simgesi) araç ekranında görünmelidir. Araç bağlı değilken telefondaki Başlatıcıyı özelleştir listesinde görünmeyebilir.\n\nTelefon ayarlarından xFermaTube için “Bilinmeyen uygulamaları yükle” iznini tekrar kapatabilirsiniz.</string>
+    <string name="xf_fix_done_wireless" translatable="false">Geliştirici seçeneklerinden Kablosuz hata ayıklamayı da tekrar kapatabilirsiniz.</string>
+    <string name="xf_fix_unfinished" translatable="false">Yeniden yükleme tamamlanmadı: yükleme kaydı hâlâ Android Auto’nun kabul ettiği gibi değil. Düzeltmeyi tekrar açın.</string>
+    <string name="xf_fix_ignored" translatable="false">Uygulama yeniden yüklendi ancak bu telefonun yükleyicisi Google Play Store işaretini korumadı. Düzeltmeyi tekrar açın: bu telefonda başka neler yapılabileceğini gösterir.</string>
+    <string name="xf_fix_intro" translatable="false">Android Auto, dışarıdan yüklenen bir video uygulamasını yalnızca “Google Play’den” yüklenmişse gösterir: yükleyici olarak Play Store kayıtlı olmalı ve yüklemeyi telefonun kendi yükleyicisi yapmalıdır. Uygulama, telefonun yükleyicisinden kendisini bu şekilde yeniden yüklemesini ister. Ayarlar ve oturum korunur. PC ve Wi‑Fi gerekmez.</string>
+    <string name="xf_fix_intro_wireless" translatable="false">Bu telefonun yükleyicisi istenen Google Play Store işaretini korumadı. İkinci yol: uygulama, telefonun Kablosuz hata ayıklaması üzerinden yükleyiciyi daha fazla yetkiyle açar ve Güncelle ile onaylarsınız. Wi‑Fi gerekir (herhangi bir ağ, internet şart değil). Ayarlar ve oturum korunur.</string>
+    <string name="xf_fix_intro_other" translatable="false">Uygulama bu telefonda kendi kurulumunu düzeltemedi: telefonun yükleyicisi isteği kabul etmedi veya Google Play Store işaretini korumadı.</string>
+    <string name="xf_fix_other" translatable="false">Bunun yerine bir yükleyici aracı kullanın: xFermaTube’u kaldırın, sonra APK’yı AAenabler, KingInstaller veya UnknownAuto ile yükleyin (aracı açıp APK’yı içinden seçin). Ardından ayarlarda Android Auto kurulum denetimini tekrar çalıştırın.</string>
+    <string name="xf_fix_use_simple" translatable="false">Basit yolu tekrar dene</string>
+    <string name="xf_fix_use_wireless" translatable="false">Kablosuz hata ayıklamayı kullan</string>
+    <string name="xf_fix_other_ways" translatable="false">Diğer yükleme yolları</string>
+    <string name="xf_fix_step_allow" translatable="false">xFermaTube’a uygulama yükleme izni verin (bir kez sorulur)</string>
+    <string name="xf_fix_step_update" translatable="false">Telefonun yükleyici penceresinde Güncelle’ye dokunun</string>
+    <string name="xf_fix_step_reopen" translatable="false">xFermaTube’u tekrar açın: sonucu gösterir</string>
+    <string name="xf_fix_allow_off" translatable="false">Telefonun yükleyicisi isteği yalnızca uygulama yükleme izni olan bir uygulamadan alır. Düğmeye dokunun, xFermaTube için “Bu kaynaktan izin ver”i açın, sonra buraya dönün. Yalnızca xFermaTube’un kendisini yeniden yüklemek için kullanılır, sonrasında kapatabilirsiniz.</string>
+    <string name="xf_fix_open_allow" translatable="false">Ayarı aç</string>
+    <string name="xf_fix_simple_ready" translatable="false">Düğmeye, ardından açılan pencerede Güncelle’ye dokunun. Uygulama değiştirilirken kapanır: o pencerede Aç’a dokunun veya xFermaTube’u yeniden başlatın, sonucu gösterir.\n\nGoogle Play Protect uygulamayı sorarsa taramasına izin verin veya yine de yükle’yi seçin.</string>
+    <string name="xf_fix_reinstall" translatable="false">Şimdi yeniden yükle</string>
+    <string name="xf_fix_simple_failed" translatable="false">Telefonun yükleyicisi açılamadı veya yüklemeyi reddetti. Yardım isterken aşağıdaki metni kopyalayın.</string>
+    <string name="xf_fix_step_dev" translatable="false">Geliştirici seçeneklerini açın</string>
+    <string name="xf_fix_step_wifi" translatable="false">Kablosuz hata ayıklamayı açın (telefon Wi‑Fi’de)</string>
+    <string name="xf_fix_step_pair" translatable="false">Eşleştirin: eşleştirme kodunu açılan xFermaTube bildirimine yazın</string>
+    <string name="xf_fix_step_install" translatable="false">Telefonun yükleyici penceresinde Güncelle’ye dokunun, sonra xFermaTube’u tekrar açın</string>
+    <string name="xf_fix_dev_off" translatable="false">Geliştirici seçenekleri kapalı. Telefon hakkında’yı açın (Samsung: Telefon hakkında &gt; Yazılım bilgileri), Yapım numarası’na 7 kez dokunun, sonra buraya dönün.</string>
+    <string name="xf_fix_open_about" translatable="false">Telefon hakkında’yı aç</string>
+    <string name="xf_fix_wifi_off" translatable="false">Kablosuz hata ayıklama kapalı. Geliştirici seçeneklerini açıp Kablosuz hata ayıklamayı etkinleştirin (telefon Wi‑Fi’ye bağlı olmalı), sonra buraya dönün.</string>
+    <string name="xf_fix_open_dev" translatable="false">Geliştirici seçeneklerini aç</string>
+    <string name="xf_fix_notif_off" translatable="false">xFermaTube bildirimleri kapalı. Eşleştirme kodu bildirime yazıldığı için önce bildirimlere izin verin.</string>
+    <string name="xf_fix_allow_notif" translatable="false">Bildirimlere izin ver</string>
+    <string name="xf_fix_pair" translatable="false">Aşağıdaki düğmeye dokunun. Geliştirici seçeneklerinde Kablosuz hata ayıklama yazısına (anahtara değil), sonra “Cihazı eşleştirme koduyla eşleştir”e dokunun.\n\nBu ekrana dönmeyin: Ayarlar’dan çıkmak eşleştirme penceresini kapatır. Üstünde bir xFermaTube bildirimi belirir: 6 haneli kodu oraya yazın. Göremezseniz bildirimleri aşağı çekin. Ardından telefonun yükleyicisi açılır: Güncelle’ye dokunun.\n\nAyarlar uygulamanın yanında açıksa (bölünmüş ekran) kodu buraya da yazabilirsiniz.</string>
+    <string name="xf_fix_code_hint" translatable="false">Eşleştirme kodu</string>
+    <string name="xf_fix_pair_btn" translatable="false">Eşleştir</string>
+    <string name="xf_fix_notif_found" translatable="false">Eşleştirme penceresi bulundu. 6 haneli kodunu buraya yazın.</string>
+    <string name="xf_fix_wrong_code" translatable="false">Bu kod kabul edilmedi. Eşleştirme penceresindeki 6 haneyi yazın.</string>
+    <string name="xf_fix_pair_failed" translatable="false">Eşleştirme başarısız. Kodu yazarken “Cihazı eşleştirme koduyla eşleştir” penceresini açık tutun.</string>
+    <string name="xf_fix_working" translatable="false">Çalışılıyor…</string>
+    <string name="xf_fix_installing" translatable="false">Telefonun yükleyicisi açıldı: orada Güncelle’ye dokunun. Uygulama değiştirilirken kapanır: xFermaTube’u tekrar açın, sonucu gösterir. Pencere açılmadıysa Tekrar dene’ye dokunun.</string>
+    <string name="xf_fix_failed" translatable="false">Telefonun yükleyicisi açılamadı. Yardım isterken aşağıdaki metni kopyalayın.</string>
+    <string name="xf_fix_failed_restricted" translatable="false">Telefon isteği engelledi. Xiaomi, Redmi ve POCO’da Geliştirici seçenekleri &gt; USB ile yükle ve USB hata ayıklama (Güvenlik ayarları) seçeneklerini açıp tekrar deneyin.</string>
+    <string name="xf_fix_try_again" translatable="false">Tekrar dene</string>
+    <string name="xf_fix_ok" translatable="false">Düzeltilecek bir şey yok: uygulama telefonun yükleyicisi tarafından Google Play Store’dan yüklenmiş olarak kayıtlı.</string>
+    <string name="xf_fix_no_settings" translatable="false">Bu ayar sayfası buradan açılamıyor. Telefonun Ayarlar uygulamasından açın.</string>
+    <string name="xf_fix_notif_title" translatable="false">xFermaTube: yükleme kaynağını düzelt</string>
+    <string name="xf_fix_notif_prompt" translatable="false">6 haneli eşleştirme kodunu buraya yazın.</string>
+    <string name="xf_fix_notif_hint" translatable="false">Eşleştirme kodu</string>
+    <string name="xf_fix_notif_installing" translatable="false">Eşleştirildi. Yükleyici penceresinde Güncelle’ye dokunun.</string>
+    <string name="xf_history" translatable="false">Geçmiş</string>
+    <string name="playback_live" translatable="false">CANLI</string>
+    <string name="vfs_smb" translatable="false">Yerel ağ (SMB)</string>
+</resources>

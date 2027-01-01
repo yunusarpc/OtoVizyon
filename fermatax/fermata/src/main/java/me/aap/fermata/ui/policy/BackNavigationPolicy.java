@@ -85,6 +85,11 @@ public final class BackNavigationPolicy {
 		if (carRootBack == r) carRootBack = null;
 	}
 
+	/** Whether the projected car UI is running. */
+	public static boolean isProjected() {
+		return carRootBack != null;
+	}
+
 	public static void handleActivityBack(MainActivityDelegate a) {
 		if (a.getGlassRailController().onBackPressed()) return;
 
@@ -108,16 +113,9 @@ public final class BackNavigationPolicy {
 		}
 		// xFermata car UI: Settings' root page goes back to the screen it was opened from.
 		if ((f != null) && (f.getFragmentId() == R.id.settings_fragment) && a.xfReturnFromSettings()) return;
-		// xFermata: automobilyje YouTube yra vienintelis šakninis ekranas, todėl „Atgal“ jame uždaro programą.
-		if (me.aap.fermata.xf.XfConfig.YOUTUBE_ONLY && (f != null) && a.isCarActivity() &&
-				(f.getFragmentId() == R.id.youtube_fragment)) {
-			a.finish();
-			return;
-		}
-		// xFermaTube telefone: šaknis yra nustatymai (video telefone nerodomi), iš jų „Atgal“ uždaro
-		// programą, o iš kitų puslapių (YouTube prisijungimo) grįžta į nustatymus.
-		if (me.aap.fermata.xf.XfConfig.YOUTUBE_ONLY && (f != null) && !a.isCarActivity()) {
-			if (f.getFragmentId() == R.id.settings_fragment) a.finish();
+		// The Bento dashboard is the only root: Back closes the app there and returns to it elsewhere.
+		if (me.aap.fermata.xf.XfConfig.YOUTUBE_ONLY && (f != null)) {
+			if (f.getFragmentId() == R.id.dashboard_fragment) a.finish();
 			else a.showPrimaryRoot();
 			return;
 		}

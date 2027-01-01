@@ -53,6 +53,7 @@
     <item name="subtitles_fragment" type="id" />
     <item name="tv_fragment" type="id" />
     <item name="radio_fragment" type="id" />
+    <item name="youtube_music_fragment" type="id" />
     <item name="podcast_fragment" type="id" />
 	<item name="audiobook_fragment" type="id" />
 	<item name="stremio_fragment" type="id" />

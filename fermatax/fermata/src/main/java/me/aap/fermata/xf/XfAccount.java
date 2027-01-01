@@ -48,7 +48,7 @@ public final class XfAccount {
 							cm.flush();
 							Toast.makeText(a.getContext(), R.string.xf_account_signed_out_done,
 									Toast.LENGTH_SHORT).show();
-							a.showPrimaryRoot();
+							a.showYoutube();
 						});
 					} catch (RuntimeException ex) {
 						Log.e(ex, "Failed to sign out");
@@ -75,6 +75,6 @@ public final class XfAccount {
 	public static void signInFinished(MainActivityDelegate a) {
 		Toast.makeText(a.getContext(), signedIn() ? R.string.xf_account_signed_in_done :
 				R.string.xf_account_signed_out, Toast.LENGTH_SHORT).show();
-		a.showPrimaryRoot();
+		a.showYoutube();
 	}
 }

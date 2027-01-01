@@ -612,7 +612,8 @@ public class FermataWebClient extends WebViewClientCompat {
 			cancelUrlNavigation();
 			return false;
 		}
-		if (isYoutubeUri(request.getUrl())) {
+		if (isYoutubeUri(request.getUrl()) &&
+				!((view instanceof FermataWebView web) && web.isYoutubeMusic())) {
 			cancelUrlNavigation();
 			try {
 				MainActivityDelegate a =

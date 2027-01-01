@@ -544,16 +544,13 @@ public class MainActivityDelegate extends ActivityDelegate
 	}
 
 	public void showPrimaryRoot() {
-		if (me.aap.fermata.xf.XfConfig.YOUTUBE_ONLY) {
-			showYoutubeRoot();
-			return;
-		}
-		if (PhoneRootPolicy.usesPhoneRoots(getRuntimeHostMode())) showPhoneRoot(phoneRootId);
+		if (!me.aap.fermata.xf.XfConfig.YOUTUBE_ONLY &&
+				PhoneRootPolicy.usesPhoneRoots(getRuntimeHostMode())) showPhoneRoot(phoneRootId);
 		else showDashboard();
 	}
 
-	/** xFermata: YouTube vietoj dashboard / addon katalogo. */
-	private void showYoutubeRoot() {
+	/** YouTube mode: the car screen shows YouTube, the phone its settings (sign-in). */
+	public void showYoutube() {
 		hideActiveMenu();
 		BodyLayout body = getBody();
 		if (!body.isFrameMode()) body.setMode(BodyLayout.Mode.FRAME);
@@ -572,11 +569,14 @@ public class MainActivityDelegate extends ActivityDelegate
 	}
 
 	public void showDashboard() {
-		if (me.aap.fermata.xf.XfConfig.YOUTUBE_ONLY) {
-			showYoutubeRoot();
+		// The projected car UI draws its own dashboard over this screen, which stays YouTube
+		if (me.aap.fermata.xf.XfConfig.YOUTUBE_ONLY && isCarActivity() &&
+				me.aap.fermata.ui.policy.BackNavigationPolicy.isProjected()) {
+			showYoutube();
 			return;
 		}
-		if (PhoneRootPolicy.usesPhoneRoots(getRuntimeHostMode())) {
+		if (!me.aap.fermata.xf.XfConfig.YOUTUBE_ONLY &&
+				PhoneRootPolicy.usesPhoneRoots(getRuntimeHostMode())) {
 			showPhoneRoot(PhoneRootPolicy.initialDestination(RuntimeHostMode.PHONE));
 			return;
 		}
@@ -1149,6 +1149,12 @@ public class MainActivityDelegate extends ActivityDelegate
 			return (backend != null) ? backend.createFragment() : null;
 		} else if (id == R.id.dashboard_fragment) {
 			return new DashboardFragment();
+		} else if (id == R.id.tv_fragment) {
+			return new me.aap.fermata.ui.fragment.MediaHubFragment.Tv();
+		} else if (id == R.id.radio_fragment) {
+			return new me.aap.fermata.ui.fragment.MediaHubFragment.Radio();
+		} else if (id == R.id.youtube_music_fragment) {
+			return createYoutubeMusicFragment();
 		} else if (id == R.id.folders_fragment) {
 			return new FoldersFragment();
 		} else if (id == R.id.favorites_fragment) {
@@ -1168,6 +1174,28 @@ public class MainActivityDelegate extends ActivityDelegate
 		}
 		ActivityFragment f = FermataApplication.get().getAddonManager().createFragment(id);
 		return (f != null) ? f : super.createFragment(id);
+	}
+
+	// Lives in the web feature module, which the base module cannot reference at compile time
+	private static ActivityFragment createYoutubeMusicFragment() {
+		try {
+			return (ActivityFragment) Class.forName("me.aap.fermata.addon.web.YoutubeMusicFragment")
+					.getDeclaredConstructor().newInstance();
+		} catch (ReflectiveOperationException ex) {
+			throw new IllegalStateException(ex);
+		}
+	}
+
+	/** Opens YouTube Music once the web module that hosts it is loaded. */
+	public void showYoutubeMusic() {
+		AddonManager mgr = FermataApplication.get().getAddonManager();
+		AddonInfo web = mgr.getAddonInfo(R.id.web_browser_fragment);
+		if (web == null) return;
+		mgr.ensureEnabled(web);
+		FutureSupplier<FermataAddon> loading = mgr.getOrInstallAddon(web.className).main(getHandler());
+		loading.onSuccess(addon -> showFragment(R.id.youtube_music_fragment)).onFailure(err -> {
+			if (!isCancellation(err)) showAlert(getContext(), String.valueOf(err.getLocalizedMessage()));
+		});
 	}
 
 	@Nullable

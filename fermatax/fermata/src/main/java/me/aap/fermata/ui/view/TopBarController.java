@@ -81,16 +81,12 @@ public final class TopBarController {
 				!context.usePlaybackTitle(snapshot)) playbackOwnerFragmentId = 0;
 		boolean isPrimaryRoot = PhoneRootPolicy.isPrimaryRoot(activity.getRuntimeHostMode(),
 				activity.getPhoneRootId(), fragment.getFragmentId()) && fragment.isRootPage();
-		// xFermaTube: vienintelis šakninis puslapis yra YouTube, todėl nustatymuose „Atgal“ rodoma
-		// visada (telefone nustatymai buvo laikomi šaknimi ir rodyklė dingdavo).
+		// The Bento dashboard is the only root (under the projected car UI: YouTube)
 		if (me.aap.fermata.xf.XfConfig.YOUTUBE_ONLY) {
-			if (!activity.isCarActivity()) {
-				// Telefone šaknis yra nustatymai (video tik automobilyje)
-				isPrimaryRoot = (fragment.getFragmentId() == me.aap.fermata.R.id.settings_fragment) &&
-						fragment.isRootPage();
-			} else if (fragment.getFragmentId() != me.aap.fermata.R.id.youtube_fragment) {
-				isPrimaryRoot = false;
-			}
+			int root = (activity.isCarActivity() &&
+					me.aap.fermata.ui.policy.BackNavigationPolicy.isProjected()) ?
+					me.aap.fermata.R.id.youtube_fragment : me.aap.fermata.R.id.dashboard_fragment;
+			isPrimaryRoot = (fragment.getFragmentId() == root) && fragment.isRootPage();
 		}
 		return TopBarPolicy.resolve(activity.getRuntimeHostMode(),
 				isPrimaryRoot,

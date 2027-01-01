@@ -333,14 +333,21 @@ public class FermataWebView extends WebView
 
 	@Override
 	protected void onWindowVisibilityChanged(int visibility) {
-		if (!BuildConfig.AUTO || !keepWindowVisibleOnAuto())
+		// A page that believes it is hidden stops the music
+		if (isYoutubeMusic()) super.onWindowVisibilityChanged(View.VISIBLE);
+		else if (!BuildConfig.AUTO || !keepWindowVisibleOnAuto())
 			super.onWindowVisibilityChanged(visibility);
 		else if (visibility != View.GONE) super.onWindowVisibilityChanged(View.VISIBLE);
 	}
 
 	@Override
 	public void onVisibilityAggregated(boolean isVisible) {
-		super.onVisibilityAggregated((BuildConfig.AUTO && keepWindowVisibleOnAuto()) || isVisible);
+		super.onVisibilityAggregated(isYoutubeMusic() ||
+				(BuildConfig.AUTO && keepWindowVisibleOnAuto()) || isVisible);
+	}
+
+	boolean isYoutubeMusic() {
+		return getSourceFragment() instanceof YoutubeMusicFragment;
 	}
 
 	protected boolean keepWindowVisibleOnAuto() {
@@ -558,7 +565,7 @@ public class FermataWebView extends WebView
 			return;
 		}
 		lastUrl = uri;
-		getAddon().setLastUrl(uri);
+		if (!isYoutubeMusic()) getAddon().setLastUrl(uri);
 		updateWebToolbar(uri);
 		flushCookiesSoon();
 	}
